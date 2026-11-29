@@ -57,6 +57,8 @@ npm run dev        # http://localhost:4321
 
 > clone 後 `.github/`（CI、Dependabot、issue 與 PR 模板）和 `CONTRIBUTING.md` 會一起帶走，不需要的話可以直接刪除。
 
+之後要把新版主題帶進你的網站，請看[升級指南](UPGRADING.zh-TW.md)；各版本的變更列在 [CHANGELOG.md](CHANGELOG.md)（英文）。
+
 ## 設定
 
 所有「屬於你的網站」的資訊都集中在 [`src/site.config.ts`](src/site.config.ts)：

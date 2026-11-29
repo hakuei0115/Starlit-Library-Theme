@@ -1,0 +1,70 @@
+# Changelog
+
+All notable changes to this theme are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor release (`0.x.0`) adds features or may require changes to your settings or content, and a patch release (`0.x.y`) only fixes bugs.
+
+## [0.2.0] - 2026-11-29
+
+`v0.1.0` was an early snapshot of the layouts. This release turns it into a configurable, publicly reusable theme.
+
+### Upgrading from 0.1.0
+
+Start from a fresh copy and move your content over, as described in [UPGRADING.md](UPGRADING.md#from-010).
+
+- **Node.js 22.23.4 or later** is required (previously 22.16.0). See `.nvmrc`.
+- **Install dependencies again** with `npm install`.
+- **Site settings moved to `src/site.config.ts`.** Name, navigation, footer, links, home page copy, mascot text and artwork are set there instead of inside components.
+- **Set your production URL** with the `SITE_URL` environment variable, or `site` in `astro.config.mjs`. The sitemap is only generated when it is set.
+- **Artwork is now neutral placeholders** in `src/assets/brand/`. Replace those files, or point the settings at your own images.
+- **The About page is written in Markdown** at `src/content/pages/about.md`.
+- **Category covers are mapped by category name** in `covers.byCategory`. The sample categories include `Software Engineering` and `Dev Notes`; unlisted categories use the default cover.
+- **Check the language and time zone** settings, `lang` (default `zh-TW`) and `timeZone` (default `Asia/Taipei`).
+- **If you edited components**, redo those edits by hand: several were renamed, moved or replaced, including `Layout.astro`, `Welcome.astro`, `HeroBanner.astro` and the article list page.
+
+### Added
+
+- Site configuration file, `src/site.config.ts`.
+- Traditional Chinese and English interface text, selected by `lang`, with per-label overrides through `ui`.
+- Tag pages at `/tags/` and `/tags/<tag>/`.
+- Category pages at `/articles/category/<name>/`, and pagination for article lists (10 posts per page by default).
+- MDX posts.
+- Math formulas rendered at build time with KaTeX.
+- Copy button on code blocks.
+- Sitemap and `robots.txt`.
+- Article structured data and a JPG social sharing image.
+- Mobile swipe carousel for featured posts.
+- Starry sky backdrop, which can be turned off with `appearance.starrySky`.
+- Wider layout for screens 2200px and up, with the home banner and its text side by side.
+- Optional mascot with a switch to remove it.
+- Time zone setting for displayed dates.
+- A build warning when no site URL is set.
+- English and Traditional Chinese READMEs with screenshots and a live demo link.
+- Upgrade guide in English and Traditional Chinese.
+- MIT license, contributing guide, issue and pull request templates.
+- CI that type checks and builds the site, and Dependabot updates.
+
+### Changed
+
+- Redesigned home page with a full-width banner, separate featured and latest posts, and responsive images.
+- Featured posts show three equal columns from 1280px, and one lead card with two compact cards from 768px to 1279px.
+- Category filtering uses its own URLs instead of buttons on the article list. Old `?category=` links are redirected.
+- The theme is named Starlit Library Theme, with neutral default names and sample text.
+- Redrawn placeholder artwork to match the starry sky.
+- Markdown is processed with the unified (remark and rehype) pipeline, and code blocks use a high-contrast syntax theme.
+- Updated Astro to 7.4.13.
+
+### Fixed
+
+- Bold and italic text next to Chinese, Japanese and Korean punctuation.
+- Mobile menu clipped to the height of the header.
+- Wide tables squeezed on narrow screens.
+- Article sidebar position and behavior when it does not fit the window.
+- Accessibility problems with contrast, reduced motion, keyboard focus and scrolling, enlarged text, touch target size, landmarks, headings and link names.
+- Tag links in the article footer.
+- Dates changing with the build machine's time zone.
+- Site title repeated in the home page `<title>`.
+- A lone character on the last line of article titles.
+- Inaccuracies in the sample posts.
+
+[0.2.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.1.0...v0.2.0

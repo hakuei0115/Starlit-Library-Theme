@@ -55,6 +55,8 @@ Other commands:
 
 > `.github/` (CI, Dependabot, and issue and pull request templates) and `CONTRIBUTING.md` come along when you clone. Delete them if you don't need them.
 
+To bring a newer theme version into your site later, see [UPGRADING.md](UPGRADING.md). Changes in each version are listed in [CHANGELOG.md](CHANGELOG.md).
+
 ## Configuration
 
 Everything that is specific to *your* site lives in [`src/site.config.ts`](src/site.config.ts):
