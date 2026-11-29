@@ -4,6 +4,12 @@ All notable changes to this theme are documented here. The format follows [Keep 
 
 Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor release (`0.x.0`) adds features or may require changes to your settings or content, and a patch release (`0.x.y`) only fixes bugs.
 
+## [Unreleased]
+
+### Fixed
+
+- Text contrast below WCAG AA in the mobile menu (current and hovered items) and in the header when dark content scrolls beneath it.
+
 ## [0.2.0] - 2026-11-29
 
 `v0.1.0` was an early snapshot of the layouts. This release turns it into a configurable, publicly reusable theme.
@@ -67,4 +73,5 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[Unreleased]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.0...main
 [0.2.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.1.0...v0.2.0

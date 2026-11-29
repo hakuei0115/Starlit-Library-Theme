@@ -111,7 +111,8 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     top: 0;
     z-index: 100;
     width: 100%;
-    background-color: rgba(248, 247, 252, 0.92);
+    /* Nearly opaque: muted text in the header keeps 4.5:1 over dark content scrolling beneath. */
+    background-color: rgba(248, 247, 252, 0.97);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: var(--border-thin);
@@ -359,6 +360,12 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     font-size: var(--text-small);
     color: var(--color-text-muted);
     font-weight: 400;
+  }
+
+  /* Muted text falls below 4.5:1 on the hover and current page background. */
+  .mobile-nav-link:hover .mobile-link-sub,
+  .mobile-nav-link-active .mobile-link-sub {
+    color: var(--color-text);
   }
 
   .mobile-nav-footer {
