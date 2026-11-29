@@ -26,3 +26,6 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Placeholder URL so CI also generates the sitemap. Nothing is deployed from here.
+          SITE_URL: https://example.com
