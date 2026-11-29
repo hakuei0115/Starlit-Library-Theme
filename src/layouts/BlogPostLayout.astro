@@ -1,7 +1,8 @@
 ---
-import { t } from '../i18n/ui';
 import 'katex/dist/katex.min.css';
 import BaseLayout from './BaseLayout.astro';
+import ArticleBody from '../components/blog/ArticleBody.astro';
+import ArticleSidebar from '../components/blog/ArticleSidebar.astro';
 import ArticleCompanion from '../components/blog/ArticleCompanion.astro';
 import CodeCopy from '../components/common/CodeCopy.astro';
 import ScrollableFocus from '../components/common/ScrollableFocus.astro';
@@ -48,9 +49,9 @@ const modifiedDate = updatedDate ? new Date(updatedDate).toISOString() : undefin
         </div>
 
         <!-- Article Prose Body -->
-        <div class="article-prose container-prose">
+        <ArticleBody>
           <slot />
-        </div>
+        </ArticleBody>
 
         <!-- Article Footer (Tags, Prev/Next) -->
         <footer class="article-footer-slot">
@@ -68,61 +69,23 @@ const modifiedDate = updatedDate ? new Date(updatedDate).toISOString() : undefin
       </article>
 
       <!-- Desktop Sticky Sidebar (>= 1024px) -->
-      <aside class="article-sidebar" aria-label={t.post.sidebar}>
-        <div class="sidebar-sticky-wrapper">
-          <!-- Desktop TOC Slot (Flexible & scrollable when list is tall) -->
-          <div class="sidebar-toc-container">
-            <slot name="toc" />
-          </div>
+      <ArticleSidebar>
+        <slot name="toc" slot="toc" />
 
-          <!-- Desktop Compact Companion Slot (Docked below TOC) -->
-          <div class="sidebar-companion-container">
-            <slot name="sidebar-companion">
-              <slot name="companion">
-                <ArticleCompanion />
-              </slot>
+        <Fragment slot="companion">
+          <slot name="sidebar-companion">
+            <slot name="companion">
+              <ArticleCompanion />
             </slot>
-          </div>
-        </div>
-      </aside>
+          </slot>
+        </Fragment>
+      </ArticleSidebar>
     </div>
   </div>
 
   <CodeCopy />
   <ScrollableFocus />
 </BaseLayout>
-
-<script>
-  // Sticky only while the companion plus a usable part of the TOC fit below the header.
-  function setupSidebar() {
-    const wrapper = document.querySelector<HTMLElement>('.sidebar-sticky-wrapper');
-    const companion = wrapper?.querySelector<HTMLElement>('.sidebar-companion-container');
-    const toc = wrapper?.querySelector<HTMLElement>('.sidebar-toc-container');
-    const header = document.querySelector<HTMLElement>('.site-header');
-    if (!wrapper || !companion || !toc || !header) return;
-
-    function update() {
-      if (!wrapper || !companion || !toc || !header || !wrapper.offsetParent) return;
-      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      const available = window.innerHeight - header.offsetHeight - 2 * rem;
-      const nav = toc.querySelector<HTMLElement>('.toc-nav');
-      const list = nav?.querySelector<HTMLElement>('.toc-list');
-      // TOC card without its list, plus at least 8rem of the list (or all of a shorter one).
-      const tocNeeded = nav && list ? toc.offsetHeight - nav.offsetHeight + Math.min(list.scrollHeight, 8 * rem) : 0;
-      wrapper.classList.toggle('is-static', tocNeeded + rem + companion.offsetHeight > available);
-    }
-
-    const observer = new ResizeObserver(update);
-    observer.observe(companion);
-    observer.observe(header);
-    observer.observe(document.documentElement);
-    window.addEventListener('resize', update);
-    update();
-  }
-
-  setupSidebar();
-  document.addEventListener('astro:after-swap', setupSidebar);
-</script>
 
 <style>
   .article-layout {
@@ -176,16 +139,6 @@ const modifiedDate = updatedDate ? new Date(updatedDate).toISOString() : undefin
     }
   }
 
-  /* Prose container adhering to --container-prose (~736px) */
-  .article-prose {
-    font-size: var(--text-article);
-    line-height: 1.9;
-    color: var(--color-text);
-    width: 100%;
-    max-width: var(--container-prose);
-    box-sizing: border-box;
-  }
-
   .article-footer-slot {
     margin-top: var(--space-12);
     padding-top: var(--space-8);
@@ -205,60 +158,6 @@ const modifiedDate = updatedDate ? new Date(updatedDate).toISOString() : undefin
   @media (min-width: 1024px) {
     .article-companion-mobile {
       display: none;
-    }
-  }
-
-  /* Desktop Sidebar (>= 1024px) */
-  .article-sidebar {
-    display: none;
-  }
-
-  @media (min-width: 1024px) {
-    .article-sidebar {
-      display: block;
-      width: var(--container-toc);
-      max-width: var(--container-toc);
-      min-width: 0;
-      box-sizing: border-box;
-      align-self: stretch;
-    }
-
-    /* Sticky Wrapper with Height Budget for TOC and Companion */
-    .sidebar-sticky-wrapper {
-      position: sticky;
-      top: calc(var(--header-height) + var(--space-4));
-      max-height: calc(100vh - var(--header-height) - var(--space-8));
-      max-height: calc(100dvh - var(--header-height) - var(--space-8));
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-4);
-      box-sizing: border-box;
-    }
-
-    /* The TOC takes what the companion leaves; only its list scrolls. */
-    .sidebar-toc-container {
-      flex: 0 1 auto;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .sidebar-companion-container {
-      flex-shrink: 0;
-    }
-
-    /* When both cards cannot fit, they stay in normal document flow. The class is set by
-       the script above; the media query covers short windows without JavaScript. */
-    .sidebar-sticky-wrapper.is-static {
-      position: static;
-      max-height: none;
-    }
-
-    @media (max-height: 32rem) {
-      .sidebar-sticky-wrapper {
-        position: static;
-        max-height: none;
-      }
     }
   }
 </style>

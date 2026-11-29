@@ -4,6 +4,12 @@ All notable changes to this theme are documented here. The format follows [Keep 
 
 Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor release (`0.x.0`) adds features or may require changes to your settings or content, and a patch release (`0.x.y`) only fixes bugs.
 
+## [Unreleased]
+
+### Changed
+
+- The article body and sidebar moved from `BlogPostLayout.astro` into `ArticleBody.astro` and `ArticleSidebar.astro`. Pages look the same. If you edited their styles or the sidebar script, apply your changes in the new files when upgrading.
+
 ## [0.2.1] - 2026-11-29
 
 ### Fixed
@@ -74,5 +80,6 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[Unreleased]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.1...main
 [0.2.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.1.0...v0.2.0

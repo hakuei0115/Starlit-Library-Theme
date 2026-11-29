@@ -1,0 +1,19 @@
+---
+/** The rendered Markdown or MDX of a post, at a comfortable reading width. */
+---
+
+<div class="article-prose container-prose">
+  <slot />
+</div>
+
+<style>
+  /* Prose container adhering to --container-prose (~736px) */
+  .article-prose {
+    font-size: var(--text-article);
+    line-height: 1.9;
+    color: var(--color-text);
+    width: 100%;
+    max-width: var(--container-prose);
+    box-sizing: border-box;
+  }
+</style>
