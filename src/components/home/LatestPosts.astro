@@ -51,7 +51,7 @@ const latestPosts = published.filter((p) => !shownAbove.has(p.id)).slice(0, limi
             <div class="note-details">
               <div class="note-header-line">
                 <span class="note-category">{post.data.category}</span>
-                <span class="note-dot-sep">·</span>
+                <span class="note-dot-sep" aria-hidden="true">·</span>
                 <time datetime={pubDateObj ? pubDateObj.toISOString() : ''} class="note-date">
                   {displayDate}
                 </time>

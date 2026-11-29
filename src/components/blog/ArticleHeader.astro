@@ -99,8 +99,8 @@ const displayUpdatedDate = updatedDateObj && !isNaN(updatedDateObj.getTime())
     </div>
 
     {tags.length > 0 && (
-      <div class="article-tags-wrap" aria-label={t.common.articleTags}>
-        <ul class="article-tags-list">
+      <div class="article-tags-wrap">
+        <ul class="article-tags-list" aria-label={t.common.articleTags}>
           {tags.map((tag) => (
             <li class="article-tag-item">
               <a href={tagUrl(tag)} class="article-tag">#{tag}</a>

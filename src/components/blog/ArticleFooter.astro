@@ -27,7 +27,7 @@ const getLinkTitle = (post: PostLink) => post.title || post.data?.title || t.pos
   {tags.length > 0 && (
     <div class="article-footer__tags-section">
       <h3 class="section-heading">
-        <span class="star-accent">✦</span> {t.common.articleTags}
+        <span class="star-accent" aria-hidden="true">✦</span> {t.common.articleTags}
       </h3>
       <ul class="article-footer__tags-list">
         {tags.map((tag) => (

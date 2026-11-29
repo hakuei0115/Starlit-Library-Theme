@@ -9,6 +9,7 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 ### Fixed
 
 - Text contrast below WCAG AA in the mobile menu (current and hovered items) and in the header when dark content scrolls beneath it.
+- Article tag lists not announced with their name, and two decorative symbols read by screen readers.
 
 ## [0.2.0] - 2026-11-29
 
