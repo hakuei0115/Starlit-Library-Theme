@@ -282,6 +282,8 @@ hr {
 
 .article-prose h2::before {
   content: '✦';
+  /* The empty text after the slash keeps screen readers from reading the star. */
+  content: '✦' / '';
   color: var(--color-gold);
   font-size: 0.85em;
   line-height: 1;

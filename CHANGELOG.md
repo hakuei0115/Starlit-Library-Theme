@@ -6,6 +6,11 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+### Fixed
+
+- The mobile menu has its own close button. The old one was covered by the menu and could not be reached with VoiceOver.
+- The decorative star before article headings is no longer read by screen readers.
+
 ### Changed
 
 - The article body and sidebar moved from `BlogPostLayout.astro` into `ArticleBody.astro` and `ArticleSidebar.astro`. Pages look the same. If you edited their styles or the sidebar script, apply your changes in the new files when upgrading.

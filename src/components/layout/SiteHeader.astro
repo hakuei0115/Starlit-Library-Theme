@@ -76,6 +76,13 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
      containing block for these position:fixed elements and clip them to the header box. -->
   <div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true"></div>
   <div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label={t.header.mobileMenu}>
+    <!-- Inside the dialog, so screen reader users can reach it while the menu is modal. -->
+    <button id="mobile-nav-close" class="mobile-close-btn" type="button" aria-label={t.header.closeMenu}>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
     <nav class="mobile-nav" aria-label={t.header.mobileNav}>
       <ul class="mobile-nav-list">
         {navItems.map((item) => (
@@ -232,8 +239,9 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     border-radius: var(--radius-pill);
   }
 
-  /* Mobile Toggle Button */
-  .mobile-toggle-btn {
+  /* Mobile menu open and close buttons */
+  .mobile-toggle-btn,
+  .mobile-close-btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -250,7 +258,8 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     min-width: 0;
   }
 
-  .mobile-toggle-btn:hover {
+  .mobile-toggle-btn:hover,
+  .mobile-close-btn:hover {
     background-color: var(--color-surface-alt);
   }
 
@@ -306,7 +315,13 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     transition: transform var(--motion-gentle) var(--ease-soft), visibility var(--motion-gentle);
     display: flex;
     flex-direction: column;
-    padding: var(--space-8) var(--space-6);
+    padding: var(--space-3) var(--space-6) var(--space-8);
+    overflow-y: auto;
+  }
+
+  .mobile-close-btn {
+    align-self: flex-end;
+    margin-bottom: var(--space-4);
   }
 
   .mobile-nav-drawer:not([data-open="true"]) {
@@ -322,7 +337,7 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
   .mobile-nav {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    flex: 1 0 auto;
     justify-content: space-between;
   }
 
@@ -398,13 +413,15 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     const toggleBtn = document.getElementById('mobile-nav-toggle');
     const drawer = document.getElementById('mobile-nav-drawer');
     const overlay = document.getElementById('mobile-nav-overlay');
+    const closeBtn = document.getElementById('mobile-nav-close');
 
-    if (!toggleBtn || !drawer || !overlay) return;
+    if (!toggleBtn || !drawer || !overlay || !closeBtn) return;
 
     // Everything behind the drawer is made inert while it is open.
     const setBackgroundInert = (inert: boolean) => {
       document
-        .querySelectorAll<HTMLElement>('#main-content, .site-footer, .skip-to-content, .brand-link')
+        // The drawer covers the toggle button, so it is inert too.
+        .querySelectorAll<HTMLElement>('#main-content, .site-footer, .skip-to-content, .brand-link, #mobile-nav-toggle')
         .forEach((el) => (el.inert = inert));
     };
 
@@ -415,7 +432,8 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
       drawer?.setAttribute('data-open', 'true');
       overlay?.setAttribute('data-open', 'true');
       document.body.style.overflow = 'hidden';
-      drawer?.querySelector<HTMLElement>('a')?.focus();
+      // Start on the close button, so it is announced first and the links follow it.
+      closeBtn?.focus();
     }
 
     function closeMenu() {
@@ -437,6 +455,11 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     });
 
     overlay.addEventListener('click', closeMenu);
+
+    closeBtn.addEventListener('click', () => {
+      closeMenu();
+      toggleBtn.focus();
+    });
 
     // The drawer only exists on narrow screens; close it if the window grows.
     window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
