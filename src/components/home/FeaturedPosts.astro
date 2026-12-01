@@ -2,6 +2,7 @@
 import { t } from '../../i18n/ui';
 import { formatDate } from '../../utils/date';
 import CoverImage from '../common/CoverImage.astro';
+import WrappedTitle from '../common/WrappedTitle.astro';
 import { getPublishedPosts, selectFeatured, formatReadingTime } from '../../utils/posts';
 
 const featuredPosts = selectFeatured(await getPublishedPosts());
@@ -56,7 +57,7 @@ const count = featuredPosts.length;
 
               <h3 class="card-title">
                 <a href={postUrl} class="card-title-link">
-                  {post.data.title}
+                  <WrappedTitle text={post.data.title} />
                 </a>
               </h3>
 

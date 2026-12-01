@@ -4,6 +4,12 @@ All notable changes to this theme are documented here. The format follows [Keep 
 
 Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor release (`0.x.0`) adds features or may require changes to your settings or content, and a patch release (`0.x.y`) only fixes bugs.
 
+## [Unreleased]
+
+### Changed
+
+- Chinese post titles on the home page, article lists and article pages wrap between words instead of in the middle of them. The word boundaries are found at build time, so some technical terms may still be split.
+
 ## [0.2.2] - 2026-11-30
 
 ### Fixed

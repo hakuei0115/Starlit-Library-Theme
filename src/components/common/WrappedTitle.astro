@@ -1,0 +1,20 @@
+---
+import { breakableChunks, isChineseText } from '../../utils/word-break';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const chunks = isChineseText(text) ? breakableChunks(text) : null;
+---
+
+{chunks ? <span class="wrap-by-word">{chunks.map((chunk, i) => <>{i > 0 && <wbr />}{chunk}</>)}</span> : text}
+
+<style>
+  /* Break only at spaces and <wbr>; a piece wider than the line may still break anywhere. */
+  .wrap-by-word {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+</style>

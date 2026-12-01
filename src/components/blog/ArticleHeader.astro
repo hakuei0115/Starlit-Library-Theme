@@ -3,6 +3,7 @@ import { t } from '../../i18n/ui';
 import { copy } from '../../i18n/copy';
 import { tagUrl } from '../../utils/tags';
 import { formatDate } from '../../utils/date';
+import WrappedTitle from '../common/WrappedTitle.astro';
 interface Props {
   title: string;
   pubDate: Date | string;
@@ -57,7 +58,7 @@ const displayUpdatedDate = updatedDateObj && !isNaN(updatedDateObj.getTime())
     <span class="article-category-badge">{category}</span>
   </div>
 
-  <h1 class="article-title">{title}</h1>
+  <h1 class="article-title"><WrappedTitle text={title} /></h1>
 
   {description && (
     <p class="article-lead">{description}</p>
@@ -182,7 +183,7 @@ const displayUpdatedDate = updatedDateObj && !isNaN(updatedDateObj.getTime())
     color: var(--color-text, #524b5a);
     margin: 0 0 var(--space-4, 1rem) 0;
     letter-spacing: -0.01em;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   .article-lead {
