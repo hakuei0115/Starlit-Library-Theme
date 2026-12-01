@@ -52,7 +52,6 @@ const latestPosts = published.filter((p) => !shownAbove.has(p.id)).slice(0, limi
             <div class="note-details">
               <div class="note-header-line">
                 <span class="note-category">{post.data.category}</span>
-                <span class="note-dot-sep" aria-hidden="true">·</span>
                 <time datetime={pubDateObj ? pubDateObj.toISOString() : ''} class="note-date">
                   {displayDate}
                 </time>
@@ -205,7 +204,10 @@ const latestPosts = published.filter((p) => !shownAbove.has(p.id)).slice(0, limi
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-2);
+    column-gap: var(--space-5);
+    row-gap: var(--space-1);
+    /* Hides the dot in front of a date that has wrapped to a new line. */
+    overflow: hidden;
     font-size: var(--text-caption);
     color: var(--color-text-muted);
   }
@@ -215,7 +217,18 @@ const latestPosts = published.filter((p) => !shownAbove.has(p.id)).slice(0, limi
     color: var(--color-text);
   }
 
-  .note-dot-sep {
+  .note-date {
+    position: relative;
+  }
+
+  /* The dot sits in the gap before the date. The empty text after the slash keeps it unread. */
+  .note-date::before {
+    content: '·';
+    content: '·' / '';
+    position: absolute;
+    right: 100%;
+    width: var(--space-5);
+    text-align: center;
     color: var(--color-lavender);
   }
 
@@ -227,12 +240,19 @@ const latestPosts = published.filter((p) => !shownAbove.has(p.id)).slice(0, limi
     margin: 2px 0 3px 0;
     color: var(--color-text);
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    /* Narrow rows need more lines before a long title is cut off. */
+    -webkit-line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
     overflow-wrap: break-word;
     word-break: break-word;
     text-wrap: balance;
+  }
+
+  @media (min-width: 640px) {
+    .note-title {
+      -webkit-line-clamp: 2;
+    }
   }
 
   .note-title-link {

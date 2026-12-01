@@ -331,3 +331,14 @@ hr {
   border-radius: var(--radius-md);
   margin-block: var(--space-6);
 }
+
+/* Paper cannot scroll, so long code lines wrap. The dark background is kept because
+   the highlight colours are unreadable on white. */
+@media print {
+  .article-prose pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

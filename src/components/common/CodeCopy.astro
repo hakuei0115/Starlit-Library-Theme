@@ -104,4 +104,14 @@ import { t } from '../../i18n/ui';
     outline-color: var(--color-gold);
     outline-offset: 2px;
   }
+
+  @media print {
+    .code-copy-button {
+      display: none;
+    }
+
+    .article-prose .code-block > pre {
+      padding-top: var(--space-5);
+    }
+  }
 </style>

@@ -4,6 +4,15 @@ All notable changes to this theme are documented here. The format follows [Keep 
 
 Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor release (`0.x.0`) adds features or may require changes to your settings or content, and a patch release (`0.x.y`) only fixes bugs.
 
+## [Unreleased]
+
+### Fixed
+
+- Long Latest Notes titles on narrow screens show up to four lines instead of being cut off after two.
+- Printed articles wrap long code lines instead of cutting them off, keep the code background, and leave out the copy button.
+- The speech bubble under the mascot wraps Chinese between words and no longer leaves a few characters alone on its last line.
+- Latest Notes no longer shows a stray separator dot when the date wraps to a new line.
+
 ## [0.2.3] - 2026-12-01
 
 ### Fixed
