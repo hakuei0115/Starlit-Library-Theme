@@ -8,7 +8,7 @@ A calm, reading-first [Astro](https://astro.build) blog theme for long-form tech
 
 **Live demo:** <https://starlit-library-theme.pages.dev>
 
-![Home page on a wide screen, with the starry sky on both sides](docs/screenshots/home-wide.png)
+![Home page on a wide screen, split between the light and dark themes, with the starry sky on both sides](docs/screenshots/home-wide.png)
 
 | Home | Article |
 |---|---|

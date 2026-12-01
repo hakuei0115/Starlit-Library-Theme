@@ -10,7 +10,7 @@ A calm, reading-first Astro blog theme with a starlit-library mood and an option
 
 **線上 Demo：** <https://starlit-library-theme.pages.dev>
 
-![首頁（寬螢幕，兩側有星空背景）](docs/screenshots/home-wide.png)
+![首頁（寬螢幕，左側淺色、右側深色主題，兩側有星空背景）](docs/screenshots/home-wide.png)
 
 | 首頁 | 文章頁 |
 |---|---|
