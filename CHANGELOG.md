@@ -6,6 +6,8 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-01
+
 ### Added
 
 - Dark theme. It follows the system setting, and a System / Light / Dark switch in the header (a button beside the menu button on narrow screens) lets readers choose; the choice is remembered. Set `appearance.darkMode` to `false` to keep the site light. Printing always uses the light colors.
@@ -107,6 +109,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.3.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.4...v0.3.0
 [0.2.4]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.1...v0.2.2
