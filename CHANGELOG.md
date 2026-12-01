@@ -4,9 +4,9 @@ All notable changes to this theme are documented here. The format follows [Keep 
 
 Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor release (`0.x.0`) adds features or may require changes to your settings or content, and a patch release (`0.x.y`) only fixes bugs.
 
-## [Unreleased]
+## [0.2.3] - 2026-12-01
 
-### Changed
+### Fixed
 
 - Chinese post titles on the home page, article lists and article pages wrap between words instead of in the middle of them. The word boundaries are found at build time, so some technical terms may still be split.
 
@@ -91,6 +91,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.2.3]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.1.0...v0.2.0
