@@ -210,4 +210,10 @@ const { hero, art } = siteConfig;
       transform: none;
     }
   }
+
+  @media screen {
+    :global(:root[data-theme='dark']) .hero-tagline {
+      color: var(--color-text-secondary);
+    }
+  }
 </style>

@@ -2,6 +2,8 @@
 import { t } from '../../i18n/ui';
 import { siteConfig } from '../../site.config';
 import { copy } from '../../i18n/copy';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+import ThemeMenu from './ThemeMenu.astro';
 
 interface Props {
   currentPath?: string;
@@ -45,6 +47,19 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
         ))}
       </ul>
     </nav>
+
+    {siteConfig.appearance.darkMode && (
+      <div class="header-theme">
+        <ThemeSwitcher name="theme-header" />
+      </div>
+    )}
+
+    <!-- Theme button beside the menu button (< 1024px) -->
+    {siteConfig.appearance.darkMode && (
+      <div class="mobile-theme">
+        <ThemeMenu />
+      </div>
+    )}
 
     <!-- Mobile Menu Toggle Button (< 1024px) -->
     <button
@@ -119,7 +134,7 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     z-index: 100;
     width: 100%;
     /* Nearly opaque: muted text in the header keeps 4.5:1 over dark content scrolling beneath. */
-    background-color: rgba(248, 247, 252, 0.97);
+    background-color: var(--color-header-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: var(--border-thin);
@@ -187,13 +202,33 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
   }
 
   /* Desktop Navigation */
-  .desktop-nav {
+  .desktop-nav,
+  .header-theme {
     display: none;
   }
 
   @media (min-width: 1024px) {
     .desktop-nav {
       display: block;
+      margin-left: auto;
+    }
+
+    .header-theme {
+      display: flex;
+      margin-left: var(--space-4);
+    }
+  }
+
+  /* Keeps the theme and menu buttons together at the end of the header. */
+  .mobile-theme {
+    display: flex;
+    margin-left: auto;
+    margin-right: var(--space-2);
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-theme {
+      display: none;
     }
   }
 
@@ -421,7 +456,7 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     const setBackgroundInert = (inert: boolean) => {
       document
         // The drawer covers the toggle button, so it is inert too.
-        .querySelectorAll<HTMLElement>('#main-content, .site-footer, .skip-to-content, .brand-link, #mobile-nav-toggle')
+        .querySelectorAll<HTMLElement>('#main-content, .site-footer, .skip-to-content, .brand-link, .mobile-theme, #mobile-nav-toggle')
         .forEach((el) => (el.inert = inert));
     };
 

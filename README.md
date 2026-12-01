@@ -71,7 +71,7 @@ Everything that is specific to *your* site lives in [`src/site.config.ts`](src/s
 | `nav` | Navigation items (link, and optionally a label and secondary label) |
 | `links` | Footer GitHub and RSS links (`github: ''` hides the GitHub link) |
 | `footer` | Footer tagline and note |
-| `appearance` | `starrySky: false` turns off the soft light and star chart around the content |
+| `appearance` | `starrySky: false` turns off the soft light and star chart around the content; `darkMode: false` removes the dark theme and its switch |
 | `hero` | Tagline, button text and link, banner alt text |
 | `mascot` | Mascot name and every line it says; `enabled: false` removes it entirely |
 | `notFound` / `articles` / `tags` | Your own wording for the 404 page, the article list and the tag pages (empty uses the default) |
@@ -171,6 +171,7 @@ Recommended sizes:
 | `art.heroBanner` | About 2.4:1 (e.g. 1942×809) |
 | `art.heroBannerMobile` | 16:9 (e.g. 1672×941), optional |
 | `art.mascot` | 3:4 portrait (e.g. 1086×1448) |
+| `art.mascotDark` | The portrait used in the dark theme; `undefined` reuses `art.mascot` |
 | Category covers | About 3:2 (e.g. 1536×1024) |
 | `art.ogImage` | 1200×630, optional (the hero banner is cropped when unset) |
 
@@ -222,7 +223,7 @@ import MyChart from '../../components/MyChart.astro';
 
 ## Mascot (the librarian)
 
-The theme includes an optional small mascot (by default, a librarian): the corner card on the home page, the reading companion beside articles, and the illustrations on the 404 page and empty states. Its name, lines and image are set in `mascot` and `art.mascot` in `site.config.ts`.
+The theme includes an optional small mascot (by default, a librarian): the corner card on the home page, the reading companion beside articles, and the illustrations on the 404 page and empty states. Its name, lines and image are set in `mascot` and `art.mascot` in `site.config.ts`. When you use your own image, also set `art.mascotDark` to a dark version, or to `undefined`.
 
 Don't want it? Set `mascot.enabled: false` and every related element, including the home page layout, adjusts automatically.
 

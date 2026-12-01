@@ -27,6 +27,12 @@ const zhTW = {
     mobileMenu: '行動版導覽選單',
     mobileNav: '行動版導覽',
   },
+  theme: {
+    label: '色彩主題',
+    system: '跟隨系統',
+    light: '淺色',
+    dark: '深色',
+  },
   footer: {
     nav: '頁尾連結',
     navigation: '導覽',
@@ -122,6 +128,12 @@ const en: UiStrings = {
     closeMenu: 'Close navigation menu',
     mobileMenu: 'Navigation menu',
     mobileNav: 'Mobile',
+  },
+  theme: {
+    label: 'Color theme',
+    system: 'System',
+    light: 'Light',
+    dark: 'Dark',
   },
   footer: {
     nav: 'Footer',

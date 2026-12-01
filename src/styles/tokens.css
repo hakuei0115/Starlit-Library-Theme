@@ -19,6 +19,13 @@
   --color-code-text: #F6F6FB;
   --color-selection-bg: #E2D8E3;
   --color-selection-text: #302B40;
+  /* Roles that only differ from the colours above in the dark theme. */
+  --color-text-secondary: var(--color-text-muted);
+  --color-surface-hover: rgba(200, 200, 215, 0.25);
+  --color-border-subtle: var(--color-border);
+  --color-toc-bg: var(--color-surface-alt);
+  --color-header-bg: rgba(248, 247, 252, 0.97);
+  --color-table-stripe: transparent;
 
   /* Starry sky decoration, derived from the colours above. */
   --sky-gold: color-mix(in srgb, var(--color-gold) 68%, #96660c);
@@ -26,6 +33,7 @@
   --sky-glow: #fff3cf;
   --sky-line: color-mix(in srgb, var(--color-accent) 80%, #b9a8f0);
   --sky-ambient: 170 152 224; /* RGB channels, used with varying opacity */
+  --sky-ambient-end: var(--sky-ambient); /* the light on the right-hand side */
   /* Page title bands: see-through, so the sky is not cut off by a solid block. */
   --color-surface-veil: color-mix(in srgb, var(--color-surface) 45%, transparent);
 
@@ -104,5 +112,50 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark theme, "Midnight Lavender": indigo surfaces, with a cooler blue only in the light
+   around the page. Screen only, so printing always uses the light colours. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-bg: #1B1829;
+    --color-surface: #252137;
+    --color-surface-alt: #302A45;
+    --color-surface-hover: #38314D;
+    --color-text: #F0EBF7;
+    --color-text-secondary: #C2BBD2;
+    --color-text-muted: #AAA2BD;
+    --color-lavender: #6F678C;
+    --color-accent: #C9B9EE;
+    --color-gold: #D5BF9B;
+    --color-border: #514A67;
+    --color-border-subtle: #39334F;
+    /* "night" is the strongest text colour and the fill of primary buttons, so it turns
+       light here, and the text on those buttons turns dark. */
+    --color-night: #F0EBF7;
+    --color-on-dark: #1B1829;
+    --color-link: #D2C4F4;
+    --color-link-hover: #F0EBF7;
+    --color-focus: #C9B9EE;
+    --color-code-bg: #141321;
+    --color-code-text: #F0EBF7;
+    --color-selection-bg: #4A4270;
+    --color-selection-text: #FFFFFF;
+    --color-toc-bg: #211D31;
+    --color-header-bg: rgba(27, 24, 41, 0.97);
+    --color-table-stripe: rgba(255, 255, 255, 0.03);
+
+    --sky-gold: var(--color-gold);
+    --sky-gold-light: #FFF0CC;
+    --sky-line: #9E94C8;
+    --sky-ambient: 49 38 75; /* violet */
+    --sky-ambient-end: 38 66 118; /* deep sea blue */
+
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.28);
+    --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --shadow-floating: 0 16px 48px rgba(0, 0, 0, 0.5);
   }
 }

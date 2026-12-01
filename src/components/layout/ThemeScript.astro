@@ -1,0 +1,19 @@
+---
+/**
+ * Applies the colour theme while <head> is still being read, so a dark page never flashes
+ * light first. Changes made by the reader are handled in ./ThemeSwitcher.astro.
+ */
+---
+
+<script is:inline>
+  (() => {
+    let preference = 'system';
+    try {
+      const stored = localStorage.getItem('theme');
+      if (stored === 'light' || stored === 'dark') preference = stored;
+    } catch {}
+    const dark = preference === 'dark' || (preference === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.themePreference = preference;
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>

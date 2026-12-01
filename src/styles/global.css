@@ -181,6 +181,25 @@ th {
   background-color: var(--color-surface-alt);
 }
 
+.article-prose tbody tr:nth-child(even) {
+  background-color: var(--color-table-stripe);
+}
+
+/* Artwork that comes in two versions, one for each theme. */
+.theme-dark-only {
+  display: none !important;
+}
+
+@media screen {
+  :root[data-theme="dark"] .theme-dark-only {
+    display: block !important;
+  }
+
+  :root[data-theme="dark"] .theme-light-only {
+    display: none !important;
+  }
+}
+
 /* Responsive media */
 img, svg, video, canvas, audio, iframe, embed, object {
   display: block;
@@ -297,6 +316,7 @@ hr {
 }
 
 .article-prose pre {
+  border-color: var(--color-border-subtle);
   max-width: 100%;
   overflow-x: auto;
   box-sizing: border-box;

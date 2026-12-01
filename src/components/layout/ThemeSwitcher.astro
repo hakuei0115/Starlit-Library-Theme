@@ -1,0 +1,171 @@
+---
+/**
+ * Lets readers follow the system colour scheme, or pick light or dark. The choice is kept in
+ * localStorage; ./ThemeScript.astro applies it before the page is painted.
+ *
+ * It starts hidden and is shown by the script, so nothing unusable appears without JavaScript.
+ */
+import { t } from '../../i18n/ui';
+import ThemeIcon from './ThemeIcon.astro';
+
+interface Props {
+  /** Radio group name; unique for each copy on a page. */
+  name: string;
+  /** `compact` is a row of icons (the text stays available to screen readers); `menu` is a list. */
+  variant?: 'compact' | 'menu';
+}
+
+const { name, variant = 'compact' } = Astro.props;
+
+const options = [
+  { value: 'system', label: t.theme.system },
+  { value: 'light', label: t.theme.light },
+  { value: 'dark', label: t.theme.dark },
+] as const;
+---
+
+<fieldset class:list={['theme-switcher', `theme-switcher--${variant}`]} data-theme-switcher hidden>
+  <legend class="sr-only">{t.theme.label}</legend>
+  {options.map(({ value, label }) => (
+    <label class="theme-option" title={variant === 'compact' ? label : undefined}>
+      <input class="theme-input" type="radio" name={name} value={value} />
+      <span class="theme-face">
+        <ThemeIcon name={value} />
+        <span class={variant === 'compact' ? 'sr-only' : 'theme-text'}>{label}</span>
+      </span>
+    </label>
+  ))}
+</fieldset>
+
+<script>
+  const STORAGE_KEY = 'theme';
+  const root = document.documentElement;
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const isChoice = (value: unknown): value is 'light' | 'dark' => value === 'light' || value === 'dark';
+
+  function readStored() {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return isChoice(stored) ? stored : 'system';
+    } catch {
+      // Storage can be blocked; the page then follows the system.
+      return 'system';
+    }
+  }
+
+  function apply(preference: string) {
+    root.dataset.themePreference = preference;
+    root.dataset.theme = isChoice(preference) ? preference : systemDark.matches ? 'dark' : 'light';
+    document
+      .querySelectorAll<HTMLInputElement>('[data-theme-switcher] input')
+      .forEach((input) => (input.checked = input.value === preference));
+  }
+
+  function setupThemeSwitchers() {
+    document.querySelectorAll<HTMLFieldSetElement>('[data-theme-switcher]').forEach((switcher) => {
+      switcher.hidden = false;
+      switcher.addEventListener('change', (event) => {
+        const preference = (event.target as HTMLInputElement).value;
+        try {
+          if (isChoice(preference)) localStorage.setItem(STORAGE_KEY, preference);
+          else localStorage.removeItem(STORAGE_KEY);
+        } catch {
+          // The choice still applies to this page, it just cannot be remembered.
+        }
+        apply(preference);
+      });
+    });
+    apply(root.dataset.themePreference ?? readStored());
+  }
+
+  systemDark.addEventListener('change', () => apply(root.dataset.themePreference ?? 'system'));
+  // Another tab changed the choice, or the page came back from the back/forward cache.
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) apply(readStored());
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) apply(readStored());
+  });
+
+  setupThemeSwitchers();
+</script>
+
+<style>
+  .theme-switcher {
+    display: inline-flex;
+    gap: 2px;
+    margin: 0;
+    padding: 2px;
+    min-width: 0;
+    border: var(--border-thin);
+    border-radius: var(--radius-pill);
+  }
+
+  .theme-switcher[hidden] {
+    display: none;
+  }
+
+  .theme-option {
+    position: relative;
+    display: flex;
+    cursor: pointer;
+  }
+
+  /* The radio covers the option, invisible, so it keeps its keyboard and screen reader behaviour. */
+  .theme-input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .theme-face {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .theme-option:hover .theme-face {
+    color: var(--color-text);
+  }
+
+  /* The border marks the choice without relying on colour alone. */
+  .theme-input:checked + .theme-face {
+    color: var(--color-night);
+    background: var(--color-surface-alt);
+    border-color: var(--color-accent);
+  }
+
+  .theme-input:focus-visible + .theme-face {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .theme-switcher--menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: 0;
+    border: 0;
+  }
+
+  .theme-switcher--menu .theme-face {
+    flex: 1;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    padding-inline: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-small);
+    white-space: nowrap;
+  }
+</style>

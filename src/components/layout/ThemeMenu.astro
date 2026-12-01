@@ -1,0 +1,140 @@
+---
+/**
+ * The theme choice for narrow screens: one button that opens the three options. The button
+ * shows the icon of the current choice. Like the switcher inside it, it needs JavaScript.
+ */
+import { t } from '../../i18n/ui';
+import ThemeSwitcher from './ThemeSwitcher.astro';
+import ThemeIcon from './ThemeIcon.astro';
+
+const choices = ['system', 'light', 'dark'] as const;
+---
+
+<div class="theme-menu" data-theme-menu hidden>
+  <button
+    class="theme-menu-button"
+    type="button"
+    aria-expanded="false"
+    aria-controls="theme-menu-panel"
+    aria-label={t.theme.label}
+    data-label={t.theme.label}
+  >
+    {choices.map((choice) => (
+      <span class={`theme-menu-icon theme-menu-icon--${choice}`}>
+        <ThemeIcon name={choice} size={22} />
+      </span>
+    ))}
+  </button>
+  <div id="theme-menu-panel" class="theme-menu-panel" hidden>
+    <ThemeSwitcher name="theme-menu" variant="menu" />
+  </div>
+</div>
+
+<script>
+  function setupThemeMenus() {
+    document.querySelectorAll<HTMLElement>('[data-theme-menu]').forEach((menu) => {
+      const button = menu.querySelector<HTMLButtonElement>('.theme-menu-button');
+      const panel = menu.querySelector<HTMLElement>('.theme-menu-panel');
+      if (!button || !panel) return;
+      menu.hidden = false;
+
+      const setOpen = (open: boolean) => {
+        panel.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+      };
+      const close = () => {
+        setOpen(false);
+        button.focus();
+      };
+
+      // The button's name says which choice is active.
+      const describe = () => {
+        const chosen = panel.querySelector('input:checked')?.parentElement?.textContent?.trim();
+        button.setAttribute('aria-label', [button.dataset.label, chosen].filter(Boolean).join(': '));
+      };
+      new MutationObserver(describe).observe(document.documentElement, { attributeFilter: ['data-theme-preference'] });
+      panel.addEventListener('change', describe);
+      describe();
+
+      button.addEventListener('click', () => {
+        const open = Boolean(panel.hidden);
+        setOpen(open);
+        if (open) panel.querySelector<HTMLInputElement>('input:checked')?.focus();
+      });
+
+      // A tap or click picks and closes. Arrow keys also "click" radios (detail is 0),
+      // and must leave the menu open.
+      panel.addEventListener('click', (event) => {
+        if (event.detail > 0 && event.target instanceof HTMLInputElement) close();
+      });
+      menu.addEventListener('keydown', (event) => {
+        if (panel.hidden) return;
+        if (event.key === 'Escape' || (event.key === 'Enter' && event.target instanceof HTMLInputElement)) {
+          event.preventDefault();
+          close();
+        }
+      });
+      document.addEventListener('pointerdown', (event) => {
+        if (!menu.contains(event.target as Node)) setOpen(false);
+      });
+      menu.addEventListener('focusout', (event) => {
+        if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) setOpen(false);
+      });
+    });
+  }
+
+  setupThemeMenus();
+</script>
+
+<style>
+  .theme-menu {
+    position: relative;
+  }
+
+  .theme-menu[hidden],
+  .theme-menu-panel[hidden] {
+    display: none;
+  }
+
+  /* Same shape as the menu button beside it. */
+  .theme-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    background: transparent;
+    border: var(--border-thin);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .theme-menu-button:hover,
+  .theme-menu-button[aria-expanded='true'] {
+    background-color: var(--color-surface-alt);
+  }
+
+  .theme-menu-icon {
+    display: none;
+  }
+
+  :global(:root[data-theme-preference='system']) .theme-menu-icon--system,
+  :global(:root[data-theme-preference='light']) .theme-menu-icon--light,
+  :global(:root[data-theme-preference='dark']) .theme-menu-icon--dark {
+    display: flex;
+  }
+
+  .theme-menu-panel {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    min-width: 10rem;
+    padding: var(--space-2);
+    background: var(--color-surface);
+    border: var(--border-thin);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-floating);
+  }
+</style>

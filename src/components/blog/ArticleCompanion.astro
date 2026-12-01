@@ -11,15 +11,15 @@
  * - Subdued, compact card styling using design tokens
  */
 import { t } from '../../i18n/ui';
-import { Image } from 'astro:assets';
 import { siteConfig } from '../../site.config';
+import MascotArt from '../mascot/MascotArt.astro';
 
 interface Props {
   message?: string;
   class?: string;
 }
 
-const { mascot, art } = siteConfig;
+const { mascot } = siteConfig;
 const { message = mascot.articleQuote, class: className = '' } = Astro.props;
 ---
 
@@ -35,7 +35,7 @@ const { message = mascot.articleQuote, class: className = '' } = Astro.props;
   <div class="companion-body">
     <!-- Compact mascot portrait (decorative; the quote carries the meaning) -->
     <div class="companion-portrait" aria-hidden="true">
-      <Image src={art.mascot} alt="" width={60} height={80} densities={[1, 2]} format="webp" quality={75} loading="lazy" decoding="async" />
+      <MascotArt alt="" width={60} height={80} densities={[1, 2]} quality={75} />
     </div>
 
     <!-- Companion Dialogue / Quote -->

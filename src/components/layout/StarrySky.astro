@@ -65,7 +65,7 @@ const { tone = 'full' } = Astro.props;
     }
 
     .sky-side--right {
-      background: radial-gradient(100% 38% at 100% 62%, rgb(var(--sky-ambient) / 0.26), transparent 100%);
+      background: radial-gradient(100% 38% at 100% 62%, rgb(var(--sky-ambient-end) / 0.26), transparent 100%);
     }
 
     .starry-sky--soft .sky-side {
@@ -92,6 +92,31 @@ const { tone = 'full' } = Astro.props;
       flex: 1 1 0;
       width: 100%;
       min-height: 0;
+    }
+  }
+
+  /* Dark theme: plain on phones, then violet light on the left and blue on the right. */
+  @media screen {
+    :global(:root[data-theme='dark']) .starry-sky {
+      background: none;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    :global(:root[data-theme='dark']) .starry-sky {
+      background:
+        radial-gradient(ellipse at 8% 18%, rgb(var(--sky-ambient) / 0.35), transparent 42%),
+        radial-gradient(ellipse at 94% 65%, rgb(var(--sky-ambient-end) / 0.38), transparent 46%);
+    }
+  }
+
+  @media screen and (min-width: 1600px) {
+    :global(:root[data-theme='dark']) .sky-side--left {
+      background: radial-gradient(100% 38% at 0% 20%, rgb(var(--sky-ambient) / 0.75), transparent 100%);
+    }
+
+    :global(:root[data-theme='dark']) .sky-side--right {
+      background: radial-gradient(100% 38% at 100% 62%, rgb(var(--sky-ambient-end) / 0.8), transparent 100%);
     }
   }
 

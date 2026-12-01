@@ -1,0 +1,32 @@
+---
+/**
+ * The mascot artwork. With the dark theme on and `art.mascotDark` set, both versions are
+ * written to the page and CSS shows the one that matches. Hidden lazy images are not
+ * downloaded.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { siteConfig } from '../../site.config';
+
+/** Either responsive widths, or a fixed size in several pixel densities. */
+type Sizing =
+  | { widths: number[]; sizes: string }
+  | { width: number; height: number; densities: number[] };
+
+type Props = Sizing & {
+  /** Artwork override; it is then used in both themes. */
+  src?: ImageMetadata;
+  alt: string;
+  class?: string;
+  quality?: number;
+};
+
+const { src, class: className, ...image } = Astro.props;
+
+const light = src ?? siteConfig.art.mascot;
+const dark = !src && siteConfig.appearance.darkMode ? siteConfig.art.mascotDark : undefined;
+const classes = (theme?: string) => [className, theme].filter(Boolean).join(' ');
+---
+
+<Image {...image} src={light} class={classes(dark ? 'theme-light-only' : undefined)} format="webp" loading="lazy" decoding="async" />
+{dark && <Image {...image} src={dark} class={classes('theme-dark-only')} format="webp" loading="lazy" decoding="async" />}

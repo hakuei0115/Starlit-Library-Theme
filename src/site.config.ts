@@ -17,6 +17,7 @@ import type { UiOverrides } from './i18n/ui';
 import heroBanner from './assets/brand/hero-banner.svg';
 import heroBannerMobile from './assets/brand/hero-banner-mobile.svg';
 import mascotArt from './assets/brand/mascot.svg';
+import mascotDarkArt from './assets/brand/mascot-dark.svg';
 import coverDefault from './assets/brand/covers/default.svg';
 import coverLavender from './assets/brand/covers/lavender.svg';
 import coverDusk from './assets/brand/covers/dusk.svg';
@@ -55,6 +56,8 @@ export const siteConfig = {
   appearance: {
     /** Soft light and a star chart around the content. Set to false for a plain background. */
     starrySky: true,
+    /** Dark theme with a System / Light / Dark switch. Set to false to keep the site light. */
+    darkMode: true,
   },
 
   /**
@@ -131,6 +134,11 @@ export const siteConfig = {
     heroBannerMobile: heroBannerMobile as ImageMetadata | undefined,
     /** 3:4 portrait used by the mascot corner, 404 and article companion. */
     mascot: mascotArt,
+    /**
+     * The same portrait for the dark theme. Set it to undefined to use `mascot` in both,
+     * which you will want after replacing `mascot` with your own artwork.
+     */
+    mascotDark: mascotDarkArt as ImageMetadata | undefined,
     /** Social share image (cropped to 1200×630); leave undefined to use `heroBanner`. */
     ogImage: undefined as ImageMetadata | undefined,
   },

@@ -73,7 +73,7 @@ npm run dev        # http://localhost:4321
 | `nav` | 導覽項目（連結，另可填標籤與小標） |
 | `links` | 頁尾的 GitHub、RSS 連結（`github: ''` 可隱藏） |
 | `footer` | 頁尾說明與備註 |
-| `appearance` | `starrySky: false` 可關閉內容周圍的柔光與星圖 |
+| `appearance` | `starrySky: false` 可關閉內容周圍的柔光與星圖；`darkMode: false` 可移除深色主題與切換器 |
 | `hero` | 標語、按鈕文字與連結、橫幅替代文字 |
 | `mascot` | 吉祥物的名字與所有台詞；`enabled: false` 會整個移除 |
 | `notFound` / `articles` / `tags` | 404 頁、文章列表頁與標籤頁的自訂文案（留空用預設） |
@@ -173,6 +173,7 @@ draft: false         # true 不會發布
 | `art.heroBanner` | 約 2.4:1（例如 1942×809） |
 | `art.heroBannerMobile` | 16:9（例如 1672×941），選填 |
 | `art.mascot` | 3:4 直式（例如 1086×1448） |
+| `art.mascotDark` | 深色主題使用的直式圖；設為 `undefined` 則沿用 `art.mascot` |
 | 分類封面 | 約 3:2（例如 1536×1024） |
 | `art.ogImage` | 1200×630，選填（未設定時裁切 Hero 橫幅） |
 
@@ -224,7 +225,7 @@ import MyChart from '../../components/MyChart.astro';
 
 ## 吉祥物（圖書館館員）
 
-主題附一個可選的小吉祥物（預設是一位圖書館館員）：首頁的「角落」卡片、文章旁的陪讀卡片，以及 404 與空狀態的插圖。標題、台詞與圖片都在 `site.config.ts` 的 `mascot` 與 `art.mascot`。
+主題附一個可選的小吉祥物（預設是一位圖書館館員）：首頁的「角落」卡片、文章旁的陪讀卡片，以及 404 與空狀態的插圖。標題、台詞與圖片都在 `site.config.ts` 的 `mascot` 與 `art.mascot`。換成自己的圖片時，也要把 `art.mascotDark` 換成深色版，或設為 `undefined`。
 
 不想要？設 `mascot.enabled: false`，所有相關元素（含首頁版面）都會自動調整。
 

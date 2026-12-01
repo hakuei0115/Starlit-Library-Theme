@@ -93,7 +93,7 @@ const showDesktop = mode === 'desktop' || mode === 'all';
 
   /* Mobile Collapsible TOC (< 1024px) */
   .toc-mobile {
-    background-color: var(--color-surface-alt, #edeaf6);
+    background-color: var(--color-toc-bg, #edeaf6);
     border: var(--border-thin, 1px solid var(--color-border, #e2d8e3));
     border-radius: var(--radius-md, 0.75rem);
     padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
@@ -154,7 +154,7 @@ const showDesktop = mode === 'desktop' || mode === 'all';
     max-width: var(--container-toc, 240px);
     box-sizing: border-box;
     padding: var(--space-4, 1rem);
-    background-color: var(--color-surface-alt, #edeaf6);
+    background-color: var(--color-toc-bg, #edeaf6);
     border: var(--border-thin, 1px solid var(--color-border, #e2d8e3));
     border-radius: var(--radius-md, 0.75rem);
     box-shadow: var(--shadow-card, 0 4px 16px rgba(48, 43, 64, 0.04));
@@ -242,7 +242,7 @@ const showDesktop = mode === 'desktop' || mode === 'all';
 
   .toc-link:hover {
     color: var(--color-night, #302b40);
-    background-color: rgba(200, 200, 215, 0.25);
+    background-color: var(--color-surface-hover);
     text-decoration: none;
   }
 

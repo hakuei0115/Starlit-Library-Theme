@@ -4,6 +4,13 @@ All notable changes to this theme are documented here. The format follows [Keep 
 
 Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor release (`0.x.0`) adds features or may require changes to your settings or content, and a patch release (`0.x.y`) only fixes bugs.
 
+## [Unreleased]
+
+### Added
+
+- Dark theme. It follows the system setting, and a System / Light / Dark switch in the header (a button beside the menu button on narrow screens) lets readers choose; the choice is remembered. Set `appearance.darkMode` to `false` to keep the site light. Printing always uses the light colors.
+- A dark version of the mascot placeholder, set with `art.mascotDark`. If you replaced `art.mascot` with your own artwork, set `mascotDark` to your dark version or to `undefined`.
+
 ## [0.2.4] - 2026-12-01
 
 ### Fixed
