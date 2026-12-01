@@ -4,7 +4,7 @@ All notable changes to this theme are documented here. The format follows [Keep 
 
 Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor release (`0.x.0`) adds features or may require changes to your settings or content, and a patch release (`0.x.y`) only fixes bugs.
 
-## [Unreleased]
+## [0.2.4] - 2026-12-01
 
 ### Fixed
 
@@ -100,6 +100,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.2.4]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.0...v0.2.1
