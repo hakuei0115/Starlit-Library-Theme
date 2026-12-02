@@ -402,6 +402,9 @@ const sentences = {
     const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
     document.querySelectorAll<HTMLElement>('[data-search-kbd]').forEach((kbd) => {
       kbd.textContent = isMac ? '⌘ K' : 'Ctrl K';
+      // The visible shortcut must be part of the button's name, for voice control.
+      const button = kbd.closest('button');
+      button?.setAttribute('aria-label', `${button.getAttribute('aria-label')} ${kbd.textContent}`);
     });
     document.querySelectorAll<HTMLElement>('[data-search-ui]').forEach((el) => (el.hidden = false));
 
