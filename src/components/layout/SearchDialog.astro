@@ -33,13 +33,14 @@ const sentences = {
     <h2 id="search-title" class="sr-only">{t.search.title}</h2>
 
     <div class="search-head">
-      <label class="search-field">
+      <div class="search-field">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-4-4"></path>
         </svg>
-        <span class="sr-only">{t.search.label}</span>
+        <label class="sr-only" for="search-input">{t.search.label}</label>
         <input
+          id="search-input"
           class="search-input"
           type="search"
           placeholder={t.search.placeholder}
@@ -53,7 +54,7 @@ const sentences = {
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
-      </label>
+      </div>
       <button class="search-close" type="button" aria-label={t.search.close}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M18 6 6 18M6 6l12 12"></path>
@@ -78,7 +79,7 @@ const sentences = {
       >
         {t.search.hint}
       </p>
-      <ul class="search-results" aria-label={t.search.title}></ul>
+      <ul class="search-results" aria-label={t.search.results} hidden></ul>
     </div>
 
     <p class="search-foot" aria-hidden="true">
@@ -263,6 +264,10 @@ const sentences = {
     text-align: center;
   }
 
+  .search-results[hidden] {
+    display: none;
+  }
+
   .search-results {
     list-style: none;
     margin: 0;
@@ -424,8 +429,13 @@ const sentences = {
     const showArt = (show: boolean) => {
       if (art) art.hidden = !show;
     };
+    // An empty list is hidden, so assistive technology does not announce "list, 0 items".
+    const setResults = (items: Node[]) => {
+      list.replaceChildren(...items);
+      list.hidden = items.length === 0;
+    };
     const clearResults = () => {
-      list.replaceChildren();
+      setResults([]);
       showArt(false);
     };
 
@@ -447,8 +457,8 @@ const sentences = {
         const items = await Promise.all(shown.map((result) => result.data()));
         if (mine !== sequence) return;
 
-        list.replaceChildren(
-          ...items.map((item) => {
+        setResults(
+          items.map((item) => {
             const li = document.createElement('li');
             const link = document.createElement('a');
             link.className = 'search-result';
@@ -497,6 +507,9 @@ const sentences = {
       if (!(event as InputEvent).isComposing) onText();
     });
     input.addEventListener('compositionend', onText);
+    input.closest('.search-field')?.addEventListener('click', (event) => {
+      if (!clear.contains(event.target as Node)) input.focus();
+    });
     clear.addEventListener('click', () => {
       input.value = '';
       input.focus();
