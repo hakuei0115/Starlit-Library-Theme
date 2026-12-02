@@ -6,6 +6,12 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-02
+
+### Fixed
+
+- Search no longer lists articles that only match a stray letter. A made-up word such as `zzqxkj` used to return an article because it contained an `x`; now the search says nothing was found. Searches that find real words, including Chinese and typos of longer words, give the same results as before.
+
 ## [0.6.0] - 2026-12-02
 
 ### Added
@@ -159,6 +165,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.6.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.4.0...v0.4.1
