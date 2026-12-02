@@ -38,7 +38,7 @@ const displayUpdatedDate = updatedDateObj && !isNaN(updatedDateObj.getTime())
 ---
 
 <header class="article-header">
-  <nav class="article-breadcrumb" aria-label={t.common.breadcrumb}>
+  <nav class="article-breadcrumb" aria-label={t.common.breadcrumb} data-pagefind-ignore>
     <ol class="breadcrumb-list">
       <li class="breadcrumb-item">
         <a href="/" class="breadcrumb-link">{t.common.home}</a>
@@ -55,7 +55,7 @@ const displayUpdatedDate = updatedDateObj && !isNaN(updatedDateObj.getTime())
   </nav>
 
   <div class="article-header__badge-wrap">
-    <span class="article-category-badge">{category}</span>
+    <span class="article-category-badge" data-pagefind-meta="category">{category}</span>
   </div>
 
   <h1 class="article-title"><WrappedTitle text={title} /></h1>
@@ -64,7 +64,7 @@ const displayUpdatedDate = updatedDateObj && !isNaN(updatedDateObj.getTime())
     <p class="article-lead">{description}</p>
   )}
 
-  <div class="article-meta">
+  <div class="article-meta" data-pagefind-ignore>
     <div class="article-meta-group">
       {displayDate && (
         <time datetime={isoDate} class="meta-item">

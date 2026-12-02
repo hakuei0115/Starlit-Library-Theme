@@ -61,6 +61,15 @@ export const siteConfig = {
   },
 
   /**
+   * Search: a button in the header opens a search box (Ctrl/⌘ + K). It searches the articles,
+   * from an index made at build time, so it works after `npm run build` and `npm run preview`
+   * but not in `npm run dev`. Set `enabled` to false to remove it.
+   */
+  search: {
+    enabled: true,
+  },
+
+  /**
    * Settings shown as '' (and nav labels left out) use the default copy for `lang`,
    * from src/i18n/copy.ts. Fill one in to use your own wording.
    */

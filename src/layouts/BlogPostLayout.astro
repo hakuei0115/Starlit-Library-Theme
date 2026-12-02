@@ -38,13 +38,13 @@ const modifiedDate = updatedDate ? new Date(updatedDate).toISOString() : undefin
   <div class="article-layout container-site">
     <div class="article-grid">
       <!-- Main Content Column -->
-      <article class="article-main">
+      <article class="article-main" data-pagefind-body>
         <header class="article-header-slot">
           <slot name="header" />
         </header>
 
         <!-- Mobile Table of Contents slot (< 1024px) -->
-        <div class="article-toc-mobile">
+        <div class="article-toc-mobile" data-pagefind-ignore>
           <slot name="toc-mobile" />
         </div>
 
@@ -54,12 +54,12 @@ const modifiedDate = updatedDate ? new Date(updatedDate).toISOString() : undefin
         </ArticleBody>
 
         <!-- Article Footer (Tags, Prev/Next) -->
-        <footer class="article-footer-slot">
+        <footer class="article-footer-slot" data-pagefind-ignore>
           <slot name="footer" />
         </footer>
 
         <!-- Mobile Reading Companion Slot (< 1024px, after footer) -->
-        <div class="article-companion-mobile">
+        <div class="article-companion-mobile" data-pagefind-ignore>
           <slot name="companion-mobile">
             <slot name="mobile-companion">
               <ArticleCompanion />

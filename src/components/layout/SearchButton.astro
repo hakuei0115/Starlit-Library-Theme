@@ -1,0 +1,66 @@
+---
+/**
+ * The header button that opens the search dialog (see SearchDialog.astro).
+ */
+import { t } from '../../i18n/ui';
+
+interface Props {
+  /** Show the keyboard shortcut next to the icon. */
+  shortcut?: boolean;
+}
+
+const { shortcut = false } = Astro.props;
+---
+
+<button
+  class="search-button"
+  type="button"
+  aria-haspopup="dialog"
+  aria-keyshortcuts="Control+K Meta+K"
+  aria-label={t.search.open}
+  data-search-open
+>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7"></circle>
+    <path d="m20 20-4-4"></path>
+  </svg>
+  {shortcut && <kbd class="search-kbd" aria-hidden="true" data-search-kbd>Ctrl K</kbd>}
+</button>
+
+<style>
+  .search-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0;
+    background: transparent;
+    border: var(--border-thin);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--motion-fast) var(--ease-soft);
+  }
+
+  .search-button:hover {
+    background-color: var(--color-surface-alt);
+  }
+
+  .search-button:has(.search-kbd) {
+    padding-inline: var(--space-3);
+  }
+
+  .search-kbd {
+    font-family: var(--font-code);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    border: var(--border-thin);
+    border-radius: 4px;
+    padding: 0.1rem 0.35rem;
+    white-space: nowrap;
+  }
+</style>

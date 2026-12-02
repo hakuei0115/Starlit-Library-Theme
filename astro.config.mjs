@@ -6,6 +6,7 @@ import { defineConfig } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import remarkCjkFriendly from 'remark-cjk-friendly';
 import remarkMath from 'remark-math';
+import pagefind from './integrations/pagefind.mjs';
 
 /**
  * Warns during `astro build` when `site` is not set. Without it, canonical links,
@@ -36,7 +37,8 @@ export default defineConfig({
 
   // mdx() reuses the `markdown` settings below for .mdx files.
   // sitemap() needs `site`; it writes sitemap-index.xml at build time.
-  integrations: [mdx(), sitemap(), requireSite],
+  // pagefind builds the search index after the build (see integrations/pagefind.mjs).
+  integrations: [mdx(), sitemap(), requireSite, pagefind],
 
   markdown: {
     // High-contrast syntax colors stay readable (WCAG AA) on --color-code-bg, which

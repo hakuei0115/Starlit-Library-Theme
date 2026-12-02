@@ -29,6 +29,7 @@ A calm, reading-first [Astro](https://astro.build) blog theme for long-form tech
 - About page written in plain Markdown (`src/content/pages/about.md`)
 - RSS (`/rss.xml`), sitemap and `robots.txt`, canonical, Open Graph, Twitter card and article structured data (JSON-LD), 404 page
 - Images are converted to WebP in several sizes automatically (built into Astro, no extra packages)
+- Search: a header button (or Ctrl / ⌘ + K) opens a search box for the articles, with Chinese word matching; the index is built with [Pagefind](https://pagefind.app) during `npm run build`
 - Mobile navigation drawer, visible keyboard focus styles, `prefers-reduced-motion` support
 - Interface text in Traditional Chinese or English, switched with one setting
 - No front-end UI framework: plain Astro components and CSS
@@ -50,7 +51,7 @@ Other commands:
 |---|---|
 | `npm run dev` | Start the dev server |
 | `npm run build` | Build to `dist/` |
-| `npm run preview` | Preview the production build |
+| `npm run preview` | Preview the production build (search only works here and in a built site, not in `dev`) |
 | `npx astro check` | Type check |
 
 > `.github/` (CI, Dependabot, and issue and pull request templates) and `CONTRIBUTING.md` come along when you clone. Delete them if you don't need them.
@@ -71,6 +72,7 @@ Everything that is specific to *your* site lives in [`src/site.config.ts`](src/s
 | `nav` | Navigation items (link, and optionally a label and secondary label) |
 | `links` | Footer GitHub and RSS links (`github: ''` hides the GitHub link) |
 | `footer` | Footer tagline and note |
+| `search` | `enabled: false` removes the search button and skips building the index |
 | `appearance` | `starrySky: false` turns off the soft light and star chart around the content; `darkMode: false` removes the dark theme and its switch |
 | `hero` | Tagline, button text and link, banner alt text |
 | `mascot` | Mascot name and every line it says; `enabled: false` removes it entirely |

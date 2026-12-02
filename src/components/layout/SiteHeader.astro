@@ -4,6 +4,8 @@ import { siteConfig } from '../../site.config';
 import { copy } from '../../i18n/copy';
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import ThemeMenu from './ThemeMenu.astro';
+import SearchButton from './SearchButton.astro';
+import SearchDialog from './SearchDialog.astro';
 
 interface Props {
   currentPath?: string;
@@ -48,13 +50,26 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
       </ul>
     </nav>
 
+    <!-- Search button (>= 1024px); shown by the script, since search needs JavaScript -->
+    {siteConfig.search.enabled && (
+      <div class="header-search" data-search-ui hidden>
+        <SearchButton shortcut />
+      </div>
+    )}
+
     {siteConfig.appearance.darkMode && (
       <div class="header-theme">
         <ThemeSwitcher name="theme-header" />
       </div>
     )}
 
-    <!-- Theme button beside the menu button (< 1024px) -->
+    <!-- Search and theme buttons beside the menu button (< 1024px) -->
+    {siteConfig.search.enabled && (
+      <div class="mobile-search" data-search-ui hidden>
+        <SearchButton />
+      </div>
+    )}
+
     {siteConfig.appearance.darkMode && (
       <div class="mobile-theme">
         <ThemeMenu />
@@ -89,6 +104,8 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
 <!-- Mobile Drawer Overlay & Panel.
      Kept outside <header>: the header's backdrop-filter would otherwise become the
      containing block for these position:fixed elements and clip them to the header box. -->
+  {siteConfig.search.enabled && <SearchDialog />}
+
   <div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true"></div>
   <div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label={t.header.mobileMenu}>
     <!-- Inside the dialog, so screen reader users can reach it while the menu is modal. -->
@@ -219,6 +236,23 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     }
   }
 
+  /* Search sits between the navigation and the theme switch on wide screens. */
+  .header-search,
+  .mobile-search {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .header-search {
+      display: flex;
+      margin-left: var(--space-4);
+    }
+
+    .header-search + .header-theme {
+      margin-left: var(--space-2);
+    }
+  }
+
   /* Keeps the theme and menu buttons together at the end of the header. */
   .mobile-theme {
     display: flex;
@@ -226,8 +260,25 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     margin-right: var(--space-2);
   }
 
+  .mobile-search {
+    display: flex;
+    margin-left: auto;
+    margin-right: var(--space-2);
+  }
+
+  .mobile-search + .mobile-theme {
+    margin-left: 0;
+  }
+
+  /* Shown once the script has run. The rules above would otherwise override [hidden]. */
+  .header-search[hidden],
+  .mobile-search[hidden] {
+    display: none;
+  }
+
   @media (min-width: 1024px) {
-    .mobile-theme {
+    .mobile-theme,
+    .mobile-search {
       display: none;
     }
   }
@@ -456,7 +507,7 @@ const navItems = copy.nav.map((item) => ({ ...item, active: isActive(item.href) 
     const setBackgroundInert = (inert: boolean) => {
       document
         // The drawer covers the toggle button, so it is inert too.
-        .querySelectorAll<HTMLElement>('#main-content, .site-footer, .skip-to-content, .brand-link, .mobile-theme, #mobile-nav-toggle')
+        .querySelectorAll<HTMLElement>('#main-content, .site-footer, .skip-to-content, .brand-link, .mobile-search, .mobile-theme, #mobile-nav-toggle')
         .forEach((el) => (el.inert = inert));
     };
 

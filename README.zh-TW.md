@@ -31,6 +31,7 @@ A calm, reading-first Astro blog theme with a starlit-library mood and an option
 - 關於頁：直接用 Markdown 寫（`src/content/pages/about.md`）
 - RSS（`/rss.xml`）、sitemap 與 `robots.txt`、canonical、Open Graph、Twitter 卡片與文章結構化資料（JSON-LD）、404 頁
 - 圖片自動轉成 WebP 並依版位出多種尺寸（Astro 內建，不需額外套件）
+- 搜尋：頁首按鈕（或 Ctrl / ⌘ + K）開啟文章搜尋視窗，支援中文分詞；索引在 `npm run build` 時由 [Pagefind](https://pagefind.app) 產生
 - 行動版導覽抽屜、鍵盤焦點樣式、`prefers-reduced-motion` 支援
 - 介面文字支援繁體中文與英文，改一個設定即可切換
 - 沒有任何前端 UI 框架：純 Astro 元件與 CSS
@@ -52,7 +53,7 @@ npm run dev        # http://localhost:4321
 |---|---|
 | `npm run dev` | 開發伺服器 |
 | `npm run build` | 建置到 `dist/` |
-| `npm run preview` | 預覽建置結果 |
+| `npm run preview` | 預覽建置結果（搜尋只在這裡與建置後的網站可用，`dev` 模式沒有索引） |
 | `npx astro check` | 型別檢查 |
 
 > clone 後 `.github/`（CI、Dependabot、issue 與 PR 模板）和 `CONTRIBUTING.md` 會一起帶走，不需要的話可以直接刪除。
@@ -73,6 +74,7 @@ npm run dev        # http://localhost:4321
 | `nav` | 導覽項目（連結，另可填標籤與小標） |
 | `links` | 頁尾的 GitHub、RSS 連結（`github: ''` 可隱藏） |
 | `footer` | 頁尾說明與備註 |
+| `search` | `enabled: false` 會移除搜尋按鈕並略過建置索引 |
 | `appearance` | `starrySky: false` 可關閉內容周圍的柔光與星圖；`darkMode: false` 可移除深色主題與切換器 |
 | `hero` | 標語、按鈕文字與連結、橫幅替代文字 |
 | `mascot` | 吉祥物的名字與所有台詞；`enabled: false` 會整個移除 |

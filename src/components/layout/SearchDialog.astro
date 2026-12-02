@@ -1,0 +1,561 @@
+---
+/**
+ * The search dialog, opened by the header button or Ctrl/⌘ + K. It uses the index that
+ * Pagefind writes to /pagefind/ after the build (see integrations/pagefind.mjs), and
+ * downloads it the first time the dialog opens.
+ */
+import { t } from '../../i18n/ui';
+import { siteConfig } from '../../site.config';
+import MascotArt from '../mascot/MascotArt.astro';
+
+// Sentences that contain a number or the query. The script puts the real value where the
+// marker is, so the wording (and plural forms) stay in src/i18n/ui.ts.
+const COUNT = 123456;
+const QUERY = '';
+const sentences = {
+  countOne: t.search.count(1),
+  countMany: t.search.count(COUNT),
+  truncated: t.search.truncated(COUNT),
+  empty: t.search.empty(QUERY),
+};
+---
+
+<dialog
+  class="search-dialog"
+  aria-labelledby="search-title"
+  data-dev={import.meta.env.DEV ? '' : undefined}
+  data-count-one={sentences.countOne}
+  data-count-many={sentences.countMany}
+  data-truncated={sentences.truncated}
+  data-empty={sentences.empty}
+>
+  <div class="search-panel">
+    <h2 id="search-title" class="sr-only">{t.search.title}</h2>
+
+    <div class="search-head">
+      <label class="search-field">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+        <span class="sr-only">{t.search.label}</span>
+        <input
+          class="search-input"
+          type="search"
+          placeholder={t.search.placeholder}
+          enterkeyhint="search"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        <button class="search-clear" type="button" aria-label={t.search.clear} hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </label>
+      <button class="search-close" type="button" aria-label={t.search.close}>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="search-body">
+      {siteConfig.mascot.enabled && (
+        <div class="search-art" hidden aria-hidden="true">
+          <MascotArt alt="" width={112} height={149} densities={[1.5, 2]} />
+        </div>
+      )}
+      <p
+        class="search-status"
+        role="status"
+        data-hint={t.search.hint}
+        data-searching={t.search.searching}
+        data-empty-hint={t.search.emptyHint}
+        data-error={t.search.error}
+        data-dev-notice={t.search.devNotice}
+      >
+        {t.search.hint}
+      </p>
+      <ul class="search-results" aria-label={t.search.title}></ul>
+    </div>
+
+    <p class="search-foot" aria-hidden="true">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> {t.search.keySelect}</span>
+      <span><kbd>Enter</kbd> {t.search.keyOpen}</span>
+      <span><kbd>Esc</kbd> {t.search.keyClose}</span>
+    </p>
+  </div>
+</dialog>
+
+<style is:global>
+  .search-dialog {
+    margin: 10vh auto auto;
+    width: min(40rem, calc(100% - 2rem));
+    max-height: 76vh;
+    padding: 0;
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    color: var(--color-text);
+    box-shadow: var(--shadow-floating);
+    overflow: hidden;
+  }
+
+  .search-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .search-dialog::backdrop {
+    background: rgba(30, 26, 44, 0.55);
+    backdrop-filter: blur(3px);
+  }
+
+  html:has(.search-dialog[open]) {
+    overflow: hidden;
+  }
+
+  .search-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+  }
+
+  .search-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-4) 0;
+  }
+
+  .search-field {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 3.25rem;
+    padding: 0 var(--space-4);
+    border: var(--border-thin);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+  }
+
+  .search-field:focus-within {
+    border-color: var(--color-focus);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .search-field svg {
+    flex-shrink: 0;
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1.0625rem;
+  }
+
+  /* The browser's own clear button is replaced by .search-clear, which follows the theme. */
+  .search-input::-webkit-search-cancel-button,
+  .search-input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .search-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    margin-right: -0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .search-clear:hover {
+    background: var(--color-surface-alt);
+    color: var(--color-text);
+  }
+
+  .search-clear[hidden] {
+    display: none;
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+
+  .search-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    padding: 0;
+    border: var(--border-thin);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background-color var(--motion-fast) var(--ease-soft);
+  }
+
+  .search-close:hover {
+    background: var(--color-surface-alt);
+  }
+
+  .search-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  .search-status {
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: var(--text-small);
+    color: var(--color-text-muted);
+  }
+
+  .search-status__hint {
+    display: block;
+    margin-top: var(--space-1);
+  }
+
+  .search-art {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-6);
+  }
+
+  .search-art[hidden] {
+    display: none;
+  }
+
+  .search-art img {
+    width: 7rem;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+
+  .search-art:not([hidden]) + .search-status {
+    text-align: center;
+  }
+
+  .search-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .search-result {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-thin);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .search-result:hover,
+  .search-result:focus-visible {
+    background: var(--color-surface-alt);
+    border-color: var(--color-accent);
+  }
+
+  .search-result__category {
+    display: block;
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+
+  .search-result__title {
+    display: block;
+    margin: 0.15rem 0 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    line-height: 1.45;
+    color: var(--color-night);
+  }
+
+  .search-result__excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--text-small);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  .search-result__excerpt mark {
+    padding: 0;
+    border-radius: 2px;
+    background: rgba(213, 191, 155, 0.45);
+    color: var(--color-text);
+  }
+
+  :root[data-theme="dark"] .search-result__excerpt mark {
+    background: rgba(213, 191, 155, 0.28);
+  }
+
+  .search-foot {
+    display: flex;
+    gap: var(--space-4);
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    border-top: var(--border-thin);
+    font-size: var(--text-caption);
+    color: var(--color-text-muted);
+  }
+
+  .search-foot kbd {
+    font-family: var(--font-code);
+    font-size: 0.72rem;
+    border: var(--border-thin);
+    border-radius: 4px;
+    padding: 0.05rem 0.3rem;
+  }
+
+  /* Phones: the dialog fills the screen, and keyboard hints make no sense. */
+  @media (max-width: 639px) {
+    .search-dialog {
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .search-foot {
+      display: none;
+    }
+  }
+
+  @media print {
+    .search-dialog {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  interface PagefindResult {
+    data(): Promise<{ url: string; excerpt: string; meta: Record<string, string> }>;
+  }
+  interface Pagefind {
+    options(options: Record<string, unknown>): Promise<void>;
+    debouncedSearch(term: string, options?: object, wait?: number): Promise<{ results: PagefindResult[] } | null>;
+  }
+
+  const MAX_RESULTS = 8;
+  const dialog = document.querySelector<HTMLDialogElement>('.search-dialog');
+
+  if (dialog) {
+    const input = dialog.querySelector<HTMLInputElement>('.search-input')!;
+    const status = dialog.querySelector<HTMLElement>('.search-status')!;
+    const list = dialog.querySelector<HTMLElement>('.search-results')!;
+    const art = dialog.querySelector<HTMLElement>('.search-art');
+    const body = dialog.querySelector<HTMLElement>('.search-body')!;
+    const clear = dialog.querySelector<HTMLButtonElement>('.search-clear')!;
+
+    // The sentences carry markers (see the top of this file) where the numbers and the query go.
+    const countText = (count: number) =>
+      count === 1 ? dialog.dataset.countOne! : dialog.dataset.countMany!.replace('123456', String(count));
+    const truncatedText = (shown: number) => dialog.dataset.truncated!.replace('123456', String(shown));
+    const emptyText = (query: string) => dialog.dataset.empty!.replace('', () => query);
+
+    // The buttons stay hidden until here, since they do nothing without JavaScript.
+    const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    document.querySelectorAll<HTMLElement>('[data-search-kbd]').forEach((kbd) => {
+      kbd.textContent = isMac ? '⌘ K' : 'Ctrl K';
+    });
+    document.querySelectorAll<HTMLElement>('[data-search-ui]').forEach((el) => (el.hidden = false));
+
+    let pagefind: Promise<Pagefind> | undefined;
+    const load = () =>
+      (pagefind ??= (async () => {
+        const url = '/pagefind/pagefind.js';
+        const pf: Pagefind = await import(/* @vite-ignore */ url);
+        await pf.options({ excerptLength: 24 });
+        return pf;
+      })().catch((error) => {
+        pagefind = undefined;
+        throw error;
+      }));
+
+    const setStatus = (message: string, hint?: string) => {
+      status.textContent = message;
+      if (hint) {
+        const extra = document.createElement('span');
+        extra.className = 'search-status__hint';
+        extra.textContent = hint;
+        status.append(extra);
+      }
+    };
+    const showArt = (show: boolean) => {
+      if (art) art.hidden = !show;
+    };
+    const clearResults = () => {
+      list.replaceChildren();
+      showArt(false);
+    };
+
+    let sequence = 0;
+    const run = async () => {
+      clear.hidden = !input.value;
+      const query = input.value.trim();
+      const mine = ++sequence;
+      if (!query) {
+        clearResults();
+        setStatus(status.dataset.hint ?? '');
+        return;
+      }
+      try {
+        const pf = await load();
+        const found = await pf.debouncedSearch(query, {}, 150);
+        if (!found || mine !== sequence) return;
+        const shown = found.results.slice(0, MAX_RESULTS);
+        const items = await Promise.all(shown.map((result) => result.data()));
+        if (mine !== sequence) return;
+
+        list.replaceChildren(
+          ...items.map((item) => {
+            const li = document.createElement('li');
+            const link = document.createElement('a');
+            link.className = 'search-result';
+            link.href = item.url;
+            if (item.meta.category) {
+              const category = document.createElement('span');
+              category.className = 'search-result__category';
+              category.textContent = item.meta.category;
+              link.append(category);
+            }
+            const title = document.createElement('span');
+            title.className = 'search-result__title';
+            title.textContent = item.meta.title ?? item.url;
+            const excerpt = document.createElement('span');
+            excerpt.className = 'search-result__excerpt';
+            // Pagefind escapes the page text and only adds <mark> around the matches.
+            excerpt.innerHTML = item.excerpt;
+            link.append(title, excerpt);
+            li.append(link);
+            return li;
+          }),
+        );
+        body.scrollTop = 0;
+        if (found.results.length === 0) {
+          showArt(true);
+          setStatus(emptyText(query), status.dataset.emptyHint);
+        } else {
+          showArt(false);
+          const more = found.results.length > shown.length ? truncatedText(shown.length) : '';
+          setStatus(countText(found.results.length) + more);
+        }
+      } catch (error) {
+        if (mine !== sequence) return;
+        clearResults();
+        setStatus((dialog.hasAttribute('data-dev') ? status.dataset.devNotice : status.dataset.error) ?? '');
+        console.warn('Search is not available:', error);
+      }
+    };
+
+    // While an input method is composing (Chinese, Japanese…), wait until the text is final.
+    const onText = () => {
+      if (input.value.trim()) setStatus(status.dataset.searching ?? '');
+      void run();
+    };
+    input.addEventListener('input', (event) => {
+      if (!(event as InputEvent).isComposing) onText();
+    });
+    input.addEventListener('compositionend', onText);
+    clear.addEventListener('click', () => {
+      input.value = '';
+      input.focus();
+      void run();
+    });
+
+    const links = () => [...list.querySelectorAll<HTMLAnchorElement>('a')];
+    input.addEventListener('keydown', (event) => {
+      // A search field would clear itself on the first Escape and keep the dialog open.
+      if (event.key === 'Escape' && !event.isComposing) {
+        event.preventDefault();
+        close();
+      } else if (event.key === 'ArrowDown' && !event.isComposing) {
+        const first = links()[0];
+        if (first) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+    list.addEventListener('keydown', (event) => {
+      const all = links();
+      const index = all.indexOf(document.activeElement as HTMLAnchorElement);
+      if (index < 0) return;
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        all[Math.min(index + 1, all.length - 1)].focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (index === 0) input.focus();
+        else all[index - 1].focus();
+      }
+    });
+
+    const open = () => {
+      if (dialog.open) return;
+      dialog.showModal();
+      input.focus();
+      input.select();
+      // Start downloading the index while the person types the first letters.
+      void load().catch(() => {});
+      if (input.value.trim()) void run();
+    };
+    const close = () => dialog.close();
+
+    document.querySelectorAll('[data-search-open]').forEach((button) => button.addEventListener('click', open));
+    dialog.querySelector('.search-close')?.addEventListener('click', close);
+    // The panel fills the dialog, so a click that lands on the dialog itself hit the backdrop.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!(event.ctrlKey || event.metaKey) || event.altKey || event.key.toLowerCase() !== 'k') return;
+      // Leave the shortcut alone while the navigation drawer covers the page.
+      if (document.getElementById('mobile-nav-toggle')?.getAttribute('aria-expanded') === 'true') return;
+      event.preventDefault();
+      if (dialog.open) close();
+      else open();
+    });
+  }
+</script>
