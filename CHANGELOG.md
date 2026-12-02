@@ -6,6 +6,17 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-02
+
+### Added
+
+- Callout boxes. Start a quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` and it becomes a box with an icon and a title, in light and dark mode. This is the syntax GitHub uses, so the file still reads as a quote elsewhere. Text after the marker on the same line replaces the default title. Quotes without a marker look as before.
+- The table of contents marks the section you are reading. On desktop the current item is highlighted and the list scrolls to keep it in view; on mobile it is highlighted when you open the list.
+
+### Upgrading
+
+- The table of contents needs nothing. Callouts need a small change in `astro.config.mjs`: add `import { t } from './src/i18n/ui.ts';` and `import rehypeCallouts from './integrations/rehype-callouts.mjs';`, then put `[rehypeCallouts, { labels: t.callout }]` first in `rehypePlugins`. If you edited `TableOfContents.astro`, expect a conflict there. The default titles are in `src/i18n/ui.ts` and the colours are the `--callout-*` tokens in `src/styles/tokens.css`.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added
@@ -148,6 +159,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.6.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.3.0...v0.4.0
