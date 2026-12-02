@@ -6,6 +6,17 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-02
+
+### Fixed
+
+- The search field is announced as "Search keywords" by screen readers. The clear button had become part of its name.
+- Screen readers no longer announce an empty list when a search has no results.
+
+### Changed
+
+- The build leaves out the ready-made search interface that Pagefind writes next to the index. The theme never loaded it, and the output is about 0.5 MB smaller.
+
 ## [0.4.0] - 2026-12-02
 
 ### Added
@@ -122,6 +133,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.4.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.4...v0.3.0
 [0.2.4]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.3...v0.2.4
