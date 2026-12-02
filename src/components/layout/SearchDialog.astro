@@ -381,8 +381,14 @@ const sentences = {
     excerpt: string;
     locations: number[];
   }
+  interface PagefindItem {
+    url: string;
+    excerpt: string;
+    meta: Record<string, string>;
+    sub_results: PagefindSection[];
+  }
   interface PagefindResult {
-    data(): Promise<{ url: string; excerpt: string; meta: Record<string, string>; sub_results: PagefindSection[] }>;
+    data(): Promise<PagefindItem>;
   }
   interface Pagefind {
     options(options: Record<string, unknown>): Promise<void>;
@@ -390,6 +396,23 @@ const sentences = {
   }
 
   const MAX_RESULTS = 8;
+
+  // Pagefind also matches single letters and word fragments, so a nonsense word such as
+  // "zzqxkj" still "finds" a page that contains an "x". A hit counts only when something longer
+  // than that is highlighted: any CJK text, or a Latin word of at least min(3, longest query word)
+  // letters. Pages that fail this are left out of the list.
+  const isRelevant = (item: PagefindItem, query: string) => {
+    const longest = Math.max(0, ...(query.match(/[A-Za-z0-9]+/g) ?? []).map((word) => word.length));
+    const needed = Math.min(3, longest);
+    const excerpts = [item.excerpt, ...item.sub_results.map((section) => section.excerpt)];
+    return excerpts.some((html) =>
+      Array.from(html.matchAll(/<mark>([^<]*)<\/mark>/g)).some(([, text]) => {
+        const marked = text.trim();
+        return /[^\x00-\x7F]/.test(marked) || marked.replace(/[^A-Za-z0-9]/g, '').length >= needed;
+      }),
+    );
+  };
+
   const dialog = document.querySelector<HTMLDialogElement>('.search-dialog');
 
   if (dialog) {
@@ -465,8 +488,10 @@ const sentences = {
         const found = await pf.debouncedSearch(query, {}, 150);
         if (!found || mine !== sequence) return;
         const shown = found.results.slice(0, MAX_RESULTS);
-        const items = await Promise.all(shown.map((result) => result.data()));
+        const items = (await Promise.all(shown.map((result) => result.data()))).filter((item) => isRelevant(item, query));
         if (mine !== sequence) return;
+        // Past the first page only Pagefind's own count is known; below it, count what is listed.
+        const total = items.length > 0 && found.results.length > shown.length ? found.results.length : items.length;
 
         setResults(
           items.map((item) => {
@@ -501,13 +526,13 @@ const sentences = {
           }),
         );
         body.scrollTop = 0;
-        if (found.results.length === 0) {
+        if (total === 0) {
           showArt(true);
           setStatus(emptyText(query), status.dataset.emptyHint);
         } else {
           showArt(false);
-          const more = found.results.length > shown.length ? truncatedText(shown.length) : '';
-          setStatus(countText(found.results.length) + more);
+          const more = total > items.length ? truncatedText(items.length) : '';
+          setStatus(countText(total) + more);
         }
       } catch (error) {
         if (mine !== sequence) return;
