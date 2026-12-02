@@ -73,6 +73,8 @@ const zhTW = {
     topics: '典藏主題',
   },
   post: {
+    author: '作者',
+    aboutAuthor: '關於作者',
     published: (date: string) => `發布於 ${date}`,
     updated: (date: string) => `更新於 ${date}`,
     pagerNav: '前後文章導航',
@@ -195,6 +197,8 @@ const en: UiStrings = {
     topics: 'Topics',
   },
   post: {
+    author: 'Author',
+    aboutAuthor: 'About the author',
     published: (date) => `Published ${date}`,
     updated: (date) => `Updated ${date}`,
     pagerNav: 'Previous and next posts',

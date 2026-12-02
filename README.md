@@ -68,7 +68,7 @@ Everything that is specific to *your* site lives in [`src/site.config.ts`](src/s
 | `lang` | HTML `lang` attribute, date format and interface language (default `zh-TW`) |
 | `ui` | Rewording of single interface labels |
 | `timeZone` | Time zone of the dates shown (default `Asia/Taipei`) |
-| `author` | Name in the footer copyright line and in article structured data |
+| `author` | You: `name` appears in each article's byline, the footer copyright line and the article structured data. Optional `avatar` (an image), `bio` and `links` add a portrait to the byline and an author card at the end of each article (shown only when `bio` is set). A plain name also works |
 | `nav` | Navigation items (link, and optionally a label and secondary label) |
 | `links` | Footer GitHub and RSS links (`github: ''` hides the GitHub link) |
 | `footer` | Footer tagline and note |

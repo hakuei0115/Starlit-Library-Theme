@@ -70,7 +70,7 @@ npm run dev        # http://localhost:4321
 | `lang` | HTML `lang`、日期格式與介面語言（預設 `zh-TW`） |
 | `ui` | 改寫個別介面文字 |
 | `timeZone` | 顯示日期用的時區（預設 `Asia/Taipei`） |
-| `author` | 頁尾版權與文章結構化資料的作者名稱 |
+| `author` | 作者本人：`name` 顯示在每篇文章的作者列、頁尾版權與文章結構化資料。可另填 `avatar`（圖片）、`bio`、`links`，讓作者列顯示頭像，並在每篇文章末尾出現作者卡（填了 `bio` 才會顯示）。也可以只寫名字字串 |
 | `nav` | 導覽項目（連結，另可填標籤與小標） |
 | `links` | 頁尾的 GitHub、RSS 連結（`github: ''` 可隱藏） |
 | `footer` | 頁尾說明與備註 |

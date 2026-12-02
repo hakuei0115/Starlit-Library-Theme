@@ -1,6 +1,7 @@
 ---
 import { t } from '../../i18n/ui';
 import { tagUrl } from '../../utils/tags';
+import AuthorCard from './AuthorCard.astro';
 
 interface PostLink {
   id?: string;
@@ -24,6 +25,8 @@ const getLinkTitle = (post: PostLink) => post.title || post.data?.title || t.pos
 ---
 
 <footer class="article-footer">
+  <AuthorCard />
+
   {tags.length > 0 && (
     <div class="article-footer__tags-section">
       <h3 class="section-heading">

@@ -1,0 +1,89 @@
+---
+/** "About the author" at the end of an article. It only shows when `author.bio` is set. */
+import { t } from '../../i18n/ui';
+import { author } from '../../utils/author';
+import AuthorAvatar from './AuthorAvatar.astro';
+---
+
+{author.bio && (
+  <aside class="author-card" aria-label={t.post.aboutAuthor}>
+    <AuthorAvatar size={56} fallback="star" />
+    <div class="author-card__body">
+      <p class="author-card__name">{author.name}</p>
+      <p class="author-card__bio">{author.bio}</p>
+      {author.links.length > 0 && (
+        <ul class="author-card__links">
+          {author.links.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </aside>
+)}
+
+<style>
+  .author-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .author-card__body {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .author-card__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 650;
+    color: var(--color-night);
+  }
+
+  .author-card__bio {
+    margin: 0.15rem 0 0;
+    font-size: var(--text-small);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  .author-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .author-card__links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.7rem;
+    border: var(--border-thin);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-caption);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: background-color var(--motion-fast) var(--ease-soft);
+  }
+
+  .author-card__links a:hover {
+    background: var(--color-surface-alt);
+    border-color: var(--color-accent);
+    color: var(--color-night);
+  }
+
+  @media (max-width: 639px) {
+    .author-card {
+      align-items: flex-start;
+      padding: var(--space-4);
+    }
+  }
+</style>

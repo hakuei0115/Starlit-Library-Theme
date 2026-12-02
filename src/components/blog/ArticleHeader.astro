@@ -4,6 +4,8 @@ import { copy } from '../../i18n/copy';
 import { tagUrl } from '../../utils/tags';
 import { formatDate } from '../../utils/date';
 import WrappedTitle from '../common/WrappedTitle.astro';
+import AuthorAvatar from './AuthorAvatar.astro';
+import { author } from '../../utils/author';
 interface Props {
   title: string;
   pubDate: Date | string;
@@ -66,6 +68,16 @@ const displayUpdatedDate = updatedDateObj && !isNaN(updatedDateObj.getTime())
 
   <div class="article-meta" data-pagefind-ignore>
     <div class="article-meta-group">
+      {author.name && (
+        <>
+          <span class="meta-item meta-author">
+            <AuthorAvatar size={28} fallback="icon" />
+            <span class="sr-only">{t.post.author}: </span>
+            <span class="meta-author__name">{author.name}</span>
+          </span>
+          {author.avatar && <span class="meta-divider" aria-hidden="true"></span>}
+        </>
+      )}
       {displayDate && (
         <time datetime={isoDate} class="meta-item">
           <svg class="meta-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -213,6 +225,18 @@ const displayUpdatedDate = updatedDateObj && !isNaN(updatedDateObj.getTime())
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+  }
+
+  .meta-author {
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .meta-divider {
+    width: 1px;
+    height: 1.1rem;
+    background: var(--color-border);
   }
 
   .meta-icon {

@@ -23,6 +23,21 @@ import coverLavender from './assets/brand/covers/lavender.svg';
 import coverDusk from './assets/brand/covers/dusk.svg';
 import coverMist from './assets/brand/covers/mist.svg';
 
+export interface AuthorLink {
+  label: string;
+  href: string;
+}
+
+export interface AuthorConfig {
+  name: string;
+  /** Portrait for the byline and the author card (square works best). */
+  avatar?: ImageMetadata;
+  /** A line or two about you. The author card at the end of each article only appears when this is set. */
+  bio?: string;
+  /** Links on the author card, such as { label: 'GitHub', href: 'https://github.com/your-name' }. */
+  links?: AuthorLink[];
+}
+
 export interface NavItem {
   href: string;
   /** Main label. May be left out for '/', '/articles' and '/about'. */
@@ -50,8 +65,17 @@ export const siteConfig = {
   timeZone: 'Asia/Taipei',
   /** Reword single interface labels, e.g. { home: { featured: 'Editor’s picks' } }. */
   ui: {} as UiOverrides,
-  /** Used in the footer copyright line. */
-  author: 'Your Name',
+  /**
+   * You: shown in the byline of every article, the footer copyright line and the article's
+   * structured data. A plain name such as 'Your Name' also works. Without `avatar` the byline
+   * shows a small person icon.
+   */
+  author: {
+    name: 'Your Name',
+    avatar: undefined,
+    bio: '',
+    links: [],
+  } as AuthorConfig,
 
   appearance: {
     /** Soft light and a star chart around the content. Set to false for a plain background. */

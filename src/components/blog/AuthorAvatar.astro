@@ -1,0 +1,62 @@
+---
+/**
+ * The author's portrait as a circle. Without `author.avatar` it is a small person icon
+ * (`fallback="icon"`, used in the byline) or a neutral star badge (`fallback="star"`, used on
+ * the author card). Decorative: the name is always written out next to it.
+ */
+import { Image } from 'astro:assets';
+import { author } from '../../utils/author';
+
+interface Props {
+  /** Width and height in CSS pixels. */
+  size: number;
+  fallback: 'icon' | 'star';
+}
+
+const { size, fallback } = Astro.props;
+---
+
+{author.avatar ? (
+  <Image
+    class="author-avatar"
+    src={author.avatar}
+    width={size}
+    height={size}
+    densities={[1.5, 2]}
+    fit="cover"
+    format="webp"
+    alt=""
+    loading="lazy"
+    decoding="async"
+    style={`width:${size}px;height:${size}px`}
+  />
+) : fallback === 'icon' ? (
+  <svg class="author-avatar-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+    <circle cx="12" cy="7" r="4"></circle>
+  </svg>
+) : (
+  <span class="author-avatar author-avatar--star" style={`width:${size}px;height:${size}px`} aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="100%" height="100%">
+      <path d="M24 9l3.2 11.8L39 24l-11.8 3.2L24 39l-3.2-11.8L9 24l11.8-3.2L24 9z" fill="var(--color-gold)"></path>
+    </svg>
+  </span>
+)}
+
+<style is:global>
+  .author-avatar {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .author-avatar--star {
+    background: linear-gradient(160deg, #4a4270, #2b2547);
+  }
+
+  .author-avatar-icon {
+    flex-shrink: 0;
+    opacity: 0.75;
+  }
+</style>

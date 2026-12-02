@@ -8,6 +8,7 @@ import SiteFooter from '../components/layout/SiteFooter.astro';
 import StarrySky from '../components/layout/StarrySky.astro';
 import ThemeScript from '../components/layout/ThemeScript.astro';
 import { siteConfig } from '../site.config';
+import { author } from '../utils/author';
 
 interface Props {
   title?: string;
@@ -60,7 +61,7 @@ const jsonLd =
     dateModified: modifiedDate ?? articleDate,
     inLanguage: lang,
     mainEntityOfPage: canonicalURL.href,
-    author: siteConfig.author ? { '@type': 'Person', name: siteConfig.author } : undefined,
+    author: author.name ? { '@type': 'Person', name: author.name } : undefined,
   }).replace(/</g, '\\u003c');
 ---
 
