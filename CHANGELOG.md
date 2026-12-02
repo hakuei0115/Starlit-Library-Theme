@@ -6,6 +6,21 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
+### Added
+
+- The author is shown in each article's byline, with a small portrait when you set one. After the article there is an author card with a short bio and links, which only appears when you set a bio. Set `author` in `site.config.ts` to an object such as `{ name, avatar, bio, links }`; a plain name still works, so you do not have to change anything.
+- Search results open the article at the section with the most matches. The result shows that section's title and passage; when the matches are mostly in the introduction, the article opens from the top.
+
+### Fixed
+
+- The header search button's name includes the shortcut it shows (Ctrl K or ⌘ K), so voice control users who say the visible text can reach it.
+
+### Upgrading
+
+- Nothing is required. If you edited `ArticleHeader.astro`, `ArticleFooter.astro` or `SearchDialog.astro`, expect small conflicts there.
+
 ## [0.4.1] - 2026-12-02
 
 ### Fixed
@@ -133,6 +148,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.5.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.4...v0.3.0
