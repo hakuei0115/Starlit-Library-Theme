@@ -1,7 +1,7 @@
 {
   "name": "starlit-library-theme",
   "type": "module",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A calm, reading-first Astro blog theme with a starlit-library mood and an optional mascot.",
   "license": "MIT",
   "repository": {

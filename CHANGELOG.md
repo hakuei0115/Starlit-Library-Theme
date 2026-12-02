@@ -6,6 +6,19 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-02
+
+### Added
+
+- Article search. A button in the header (or Ctrl / ⌘ + K) opens a search box that finds articles by title and text, including Chinese. Results show the category and the matching passage, and the arrow keys, Enter and Esc work as expected. The index is built by [Pagefind](https://pagefind.app) at the end of `npm run build`, so it works on any host that runs the normal build command. It is not available in `npm run dev`: use `npm run build` and `npm run preview`. Set `search.enabled` to `false` in `site.config.ts` to remove it.
+
+### Upgrading
+
+- Run `npm install` after merging: Pagefind is a new dependency.
+- Add the new `search` setting to your `src/site.config.ts`, or the site will not build.
+- `astro.config.mjs` now lists the new `integrations/pagefind.mjs` integration. If you edited the `integrations` line, keep both changes.
+- If you edited `SiteHeader.astro`, `ArticleHeader.astro` or `BlogPostLayout.astro`, expect small conflicts there.
+
 ## [0.3.0] - 2026-12-01
 
 ### Added
@@ -109,6 +122,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.4.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.4...v0.3.0
 [0.2.4]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.2.2...v0.2.3
