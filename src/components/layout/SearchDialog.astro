@@ -373,8 +373,16 @@ const sentences = {
 </style>
 
 <script>
+  /** A part of an article: the introduction (no anchor) or one section under a heading. */
+  interface PagefindSection {
+    title: string;
+    url: string;
+    anchor?: unknown;
+    excerpt: string;
+    locations: number[];
+  }
   interface PagefindResult {
-    data(): Promise<{ url: string; excerpt: string; meta: Record<string, string> }>;
+    data(): Promise<{ url: string; excerpt: string; meta: Record<string, string>; sub_results: PagefindSection[] }>;
   }
   interface Pagefind {
     options(options: Record<string, unknown>): Promise<void>;
@@ -465,11 +473,19 @@ const sentences = {
             const li = document.createElement('li');
             const link = document.createElement('a');
             link.className = 'search-result';
-            link.href = item.url;
-            if (item.meta.category) {
+            // Open the article at the section with the most matches (the first one if they tie).
+            // When that is the introduction, the link is just the article.
+            const best = item.sub_results.reduce<PagefindSection | undefined>(
+              (top, section) => (!top || section.locations.length > top.locations.length ? section : top),
+              undefined,
+            );
+            const section = best?.anchor ? best : undefined;
+            link.href = section?.url ?? item.url;
+            const where = [item.meta.category, section?.title].filter(Boolean).join(' › ');
+            if (where) {
               const category = document.createElement('span');
               category.className = 'search-result__category';
-              category.textContent = item.meta.category;
+              category.textContent = where;
               link.append(category);
             }
             const title = document.createElement('span');
@@ -478,7 +494,7 @@ const sentences = {
             const excerpt = document.createElement('span');
             excerpt.className = 'search-result__excerpt';
             // Pagefind escapes the page text and only adds <mark> around the matches.
-            excerpt.innerHTML = item.excerpt;
+            excerpt.innerHTML = (section ?? best)?.excerpt || item.excerpt;
             link.append(title, excerpt);
             li.append(link);
             return li;
