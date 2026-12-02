@@ -32,6 +32,7 @@ A calm, reading-first Astro blog theme with a starlit-library mood and an option
 - RSS（`/rss.xml`）、sitemap 與 `robots.txt`、canonical、Open Graph、Twitter 卡片與文章結構化資料（JSON-LD）、404 頁
 - 圖片自動轉成 WebP 並依版位出多種尺寸（Astro 內建，不需額外套件）
 - 搜尋：頁首按鈕（或 Ctrl / ⌘ + K）開啟文章搜尋視窗，支援中文分詞；索引在 `npm run build` 時由 [Pagefind](https://pagefind.app) 產生
+- 提示框（備註、提示、重要、注意、警示）用 `> [!NOTE]` 撰寫；文章目錄會標示目前閱讀到的章節
 - 行動版導覽抽屜、鍵盤焦點樣式、`prefers-reduced-motion` 支援
 - 介面文字支援繁體中文與英文，改一個設定即可切換
 - 沒有任何前端 UI 框架：純 Astro 元件與 CSS
@@ -201,6 +202,19 @@ covers: {
 
 文章使用 remark 流程加上 [`remark-cjk-friendly`](https://github.com/tats-u/markdown-cjk-friendly)，讓粗體與斜體在中日韓標點旁也能正常運作。其他 remark／rehype 外掛可加在 `astro.config.mjs` 的 `markdown.processor`。
 
+### 提示框
+
+引用區塊以 `[!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]` 或 `[!CAUTION]` 開頭，就會變成附圖示與標題的提示框（語法與 GitHub 相同，所以檔案在其他地方仍然是一般引用）。標記同一行後面的文字會取代預設標題：
+
+```md
+> [!TIP] 加快建置
+> 用 `npm run preview` 預覽，不必手動重建。
+```
+
+預設標題在 `src/i18n/ui.ts`（`callout`），顏色是 `src/styles/tokens.css` 的 `--callout-*`。沒有標記的引用維持一般引用樣式。
+
+### 數學公式
+
 數學公式使用 [`remark-math`](https://github.com/remarkjs/remark-math) 與 KaTeX 在建置時渲染：行內寫 `$E = mc^2$`，區塊公式則讓 `$$` 單獨成行。內文要顯示錢字號時寫成 `\$`。
 
 公式使用 [KaTeX](https://katex.org/docs/supported.html) 支援的 **LaTeX 數學語法**，但它不是完整的 LaTeX 系統：
@@ -212,7 +226,7 @@ covers: {
 要定義自己的巨集，在 `astro.config.mjs` 傳選項給 `rehype-katex`：
 
 ```js
-rehypePlugins: [[rehypeKatex, { macros: { '\\R': '\\mathbb{R}' } }]],
+rehypePlugins: [[rehypeCallouts, { labels: t.callout }], [rehypeKatex, { macros: { '\\R': '\\mathbb{R}' } }]],
 ```
 
 要寫 `$\ce{H2O}$` 這類化學式，另外在 `astro.config.mjs` 加上 `import 'katex/contrib/mhchem';`。

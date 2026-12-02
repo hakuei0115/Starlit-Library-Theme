@@ -77,6 +77,66 @@ const showDesktop = mode === 'desktop' || mode === 'all';
   </div>
 )}
 
+<script>
+  // Marks the section being read in the table of contents with aria-current="location".
+  // The current section is the last heading that has reached the top of the viewport.
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
+  const entries = links
+    .map((link) => ({ link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1))) }))
+    .filter((e): e is { link: HTMLAnchorElement; heading: HTMLElement } => e.heading !== null);
+
+  if (entries.length > 0) {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = '';
+    let ticking = false;
+
+    const offset = () => (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 8;
+
+    const update = () => {
+      ticking = false;
+      const line = offset();
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      let active = '';
+      for (const { heading } of entries) {
+        if (heading.getBoundingClientRect().top <= line) active = heading.id;
+        else break;
+      }
+      if (atBottom) active = entries[entries.length - 1].heading.id;
+      if (active === current) return;
+      current = active;
+      for (const { link, heading } of entries) {
+        if (heading.id === active) {
+          link.setAttribute('aria-current', 'location');
+          keepVisible(link);
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    };
+
+    // Scrolls the desktop list (not the page) so the current item stays in view.
+    const keepVisible = (link: HTMLElement) => {
+      const box = link.closest<HTMLElement>('.toc-nav--scrollable');
+      if (!box || box.scrollHeight <= box.clientHeight) return;
+      const b = box.getBoundingClientRect();
+      const l = link.getBoundingClientRect();
+      if (l.top >= b.top && l.bottom <= b.bottom) return;
+      box.scrollTo({ top: box.scrollTop + (l.top - b.top) - box.clientHeight / 3, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    };
+
+    const request = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request);
+    update();
+  }
+</script>
+
 <style>
   .toc-wrapper {
     width: 100%;
@@ -238,6 +298,15 @@ const showDesktop = mode === 'desktop' || mode === 'all';
                 background-color var(--motion-fast, 140ms) ease;
     overflow-wrap: break-word;
     word-break: break-word;
+    border-left: 3px solid transparent;
+  }
+
+  /* The section being read (set by the script below). */
+  .toc-link[aria-current='location'] {
+    color: var(--color-night, #302b40);
+    font-weight: 650;
+    background-color: color-mix(in srgb, var(--color-accent, #8a83aa) 16%, transparent);
+    border-left-color: var(--color-accent, #8a83aa);
   }
 
   .toc-link:hover {

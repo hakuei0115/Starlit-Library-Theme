@@ -88,6 +88,13 @@ const zhTW = {
     sidebar: '文章目錄與閱讀陪伴',
     companion: '閱讀陪伴',
   },
+  callout: {
+    note: '備註',
+    tip: '提示',
+    important: '重要',
+    warning: '注意',
+    caution: '警示',
+  },
   code: {
     copy: '複製',
     copied: '已複製',
@@ -211,6 +218,13 @@ const en: UiStrings = {
     tocDesktop: 'Table of contents (desktop)',
     sidebar: 'Table of contents and reading companion',
     companion: 'Reading companion',
+  },
+  callout: {
+    note: 'Note',
+    tip: 'Tip',
+    important: 'Important',
+    warning: 'Warning',
+    caution: 'Caution',
   },
   code: {
     copy: 'Copy',

@@ -27,6 +27,13 @@
   --color-header-bg: rgba(248, 247, 252, 0.97);
   --color-table-stripe: transparent;
 
+  /* Callout boxes (> [!NOTE] in articles): one hue per type, mixed into the surface. */
+  --callout-note: #8A83AA;
+  --callout-tip: #4E8F80;
+  --callout-important: #8E6BC8;
+  --callout-warning: #A9822A;
+  --callout-caution: #B5546E;
+
   /* Starry sky decoration, derived from the colours above. */
   --sky-gold: color-mix(in srgb, var(--color-gold) 68%, #96660c);
   --sky-gold-light: color-mix(in srgb, var(--color-gold) 62%, #fff3d4);
@@ -129,6 +136,12 @@
     --color-text-secondary: #C2BBD2;
     --color-text-muted: #AAA2BD;
     --color-lavender: #6F678C;
+    --callout-note: #B7ADE0;
+    --callout-tip: #7CC4B3;
+    --callout-important: #BFA3F0;
+    --callout-warning: #D9BE86;
+    --callout-caution: #EE9DB2;
+
     --color-accent: #C9B9EE;
     --color-gold: #D5BF9B;
     --color-border: #514A67;

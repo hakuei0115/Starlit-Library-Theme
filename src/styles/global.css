@@ -161,6 +161,48 @@ blockquote p:last-child {
   margin-bottom: 0;
 }
 
+/* Callouts: > [!NOTE] / TIP / IMPORTANT / WARNING / CAUTION (see integrations/rehype-callouts.mjs).
+   The icon and the title name the type, so the colour is only a second cue. */
+.callout {
+  --callout-color: var(--callout-note);
+  margin: var(--space-6) 0;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--callout-color) 35%, var(--color-border));
+  border-left: 4px solid var(--callout-color);
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--callout-color) 9%, var(--color-surface));
+  color: var(--color-text);
+}
+
+.callout-tip { --callout-color: var(--callout-tip); }
+.callout-important { --callout-color: var(--callout-important); }
+.callout-warning { --callout-color: var(--callout-warning); }
+.callout-caution { --callout-color: var(--callout-caution); }
+
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.callout-icon {
+  flex-shrink: 0;
+  color: var(--callout-color);
+}
+
+.callout-content > :first-child { margin-top: 0; }
+.callout-content > :last-child { margin-bottom: 0; }
+.callout-title:last-child { margin-bottom: 0; }
+
+@media print {
+  .callout { break-inside: avoid; }
+}
+
 /* Accessible Tables */
 table {
   width: 100%;

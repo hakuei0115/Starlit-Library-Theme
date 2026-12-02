@@ -6,7 +6,9 @@ import { defineConfig } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import remarkCjkFriendly from 'remark-cjk-friendly';
 import remarkMath from 'remark-math';
+import { t } from './src/i18n/ui.ts';
 import pagefind from './integrations/pagefind.mjs';
+import rehypeCallouts from './integrations/rehype-callouts.mjs';
 
 /**
  * Warns during `astro build` when `site` is not set. Without it, canonical links,
@@ -47,10 +49,11 @@ export default defineConfig({
 
     // Lets **bold** and *italic* work next to Chinese, Japanese and Korean punctuation.
     // Standard Markdown leaves the asterisks visible in text such as **粗體（Bold）**文字.
-    // remark-math and rehype-katex render $inline$ and $$block$$ formulas at build time.
+    // remark-math and rehype-katex render $inline$ and $block$ formulas at build time.
+    // rehypeCallouts turns > [!NOTE] style quotes into callout boxes (see integrations/).
     processor: unified({
       remarkPlugins: [remarkCjkFriendly, remarkMath],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [[rehypeCallouts, { labels: t.callout }], rehypeKatex],
     }),
   },
 

@@ -30,6 +30,7 @@ A calm, reading-first [Astro](https://astro.build) blog theme for long-form tech
 - RSS (`/rss.xml`), sitemap and `robots.txt`, canonical, Open Graph, Twitter card and article structured data (JSON-LD), 404 page
 - Images are converted to WebP in several sizes automatically (built into Astro, no extra packages)
 - Search: a header button (or Ctrl / ⌘ + K) opens a search box for the articles, with Chinese word matching; the index is built with [Pagefind](https://pagefind.app) during `npm run build`
+- Callout boxes (note, tip, important, warning, caution) written with `> [!NOTE]`, and a table of contents that marks the section you are reading
 - Mobile navigation drawer, visible keyboard focus styles, `prefers-reduced-motion` support
 - Interface text in Traditional Chinese or English, switched with one setting
 - No front-end UI framework: plain Astro components and CSS
@@ -199,6 +200,19 @@ Every image loaded through the config (SVG, PNG, JPG) is converted to WebP in se
 
 Posts are rendered with the remark pipeline plus [`remark-cjk-friendly`](https://github.com/tats-u/markdown-cjk-friendly), so bold and italic work next to Chinese, Japanese and Korean punctuation. Add other remark or rehype plugins to `markdown.processor` in `astro.config.mjs`.
 
+### Callouts
+
+Start a quote with `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]` to get a callout box with an icon and a title (the same syntax GitHub uses, so the file still reads as a quote elsewhere). Text after the marker on the same line replaces the default title:
+
+```md
+> [!TIP] Faster builds
+> Run `npm run preview` instead of rebuilding by hand.
+```
+
+The default titles are in `src/i18n/ui.ts` (`callout`) and the colours are the `--callout-*` tokens in `src/styles/tokens.css`. A quote without a marker stays a normal quote.
+
+### Math
+
 Math is rendered at build time with [`remark-math`](https://github.com/remarkjs/remark-math) and KaTeX: write `$E = mc^2$` inline, or put `$$` on its own lines for a block formula. To write a literal dollar sign in text, escape it as `\$`.
 
 Formulas use **LaTeX math syntax** as supported by [KaTeX](https://katex.org/docs/supported.html). This is not a full LaTeX system:
@@ -210,7 +224,7 @@ Formulas use **LaTeX math syntax** as supported by [KaTeX](https://katex.org/doc
 To define your own macros, pass options to `rehype-katex` in `astro.config.mjs`:
 
 ```js
-rehypePlugins: [[rehypeKatex, { macros: { '\\R': '\\mathbb{R}' } }]],
+rehypePlugins: [[rehypeCallouts, { labels: t.callout }], [rehypeKatex, { macros: { '\\R': '\\mathbb{R}' } }]],
 ```
 
 For chemical formulas such as `$\ce{H2O}$`, also add `import 'katex/contrib/mhchem';` to `astro.config.mjs`.
