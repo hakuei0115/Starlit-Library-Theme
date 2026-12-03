@@ -6,6 +6,8 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-03
+
 ### Fixed
 
 - The "nothing found" picture in the search box now uses `art.mascotEmpty`, like the other empty states, instead of always showing the main portrait.
@@ -196,6 +198,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.8.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.6.0...v0.6.1
