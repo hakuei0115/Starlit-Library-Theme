@@ -6,12 +6,21 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-03
+
+### Added
+
+- With `mascot.cornerCrop` on, the reading companion beside and after each article looks like the home corner card: the upper-body portrait stands on the bottom edge of the card with the quote in a speech bubble. In the narrow sidebar the bubble sits above the portrait; at the end of the article the portrait is on the left. With it off, the compact card with a small portrait is unchanged.
+- Leave `mascot.signature` empty to hide the signature line under the corner card message.
+
 ### Changed
 
-- The favicon is now a gold four-pointed star on indigo instead of the Astro logo. It comes as `favicon.svg`, a multi-size `favicon.ico` and an `apple-touch-icon.png`; replace the files in `public/` to use your own. The layout links the touch icon.
+- The favicon is now a gold four-pointed star on indigo instead of the Astro logo. It comes as `favicon.svg`, a multi-size `favicon.ico` and an `apple-touch-icon.png`, and the layout links the touch icon. Replace the files in `public/` to use your own.
 - With `mascot.cornerCrop` on, the portrait in the home corner card is larger and stands on the bottom edge of the card, clipped by it, as in the design mockup. The fade at its lower edge from 0.7.0 is gone in the corner card.
-- With `mascot.cornerCrop` on, the reading companion beside and after each article looks the same way: the upper-body portrait stands on the bottom edge of the card with the quote in a speech bubble. In the narrow sidebar the bubble sits above the portrait; at the end of the article the portrait is on the left. With it off, the compact card with a small portrait is unchanged.
-- Leave `mascot.signature` empty to hide the signature line under the corner card message.
+
+### Upgrading
+
+- Nothing is required. If you use your own favicon, keep your files in `public/` when you merge, and keep your own touch icon link if you changed the icon links in `BaseLayout.astro`. If you edited `MascotCorner.astro`, `ArticleCompanion.astro` or `BaseLayout.astro`, expect small conflicts there.
 
 ## [0.7.0] - 2026-12-03
 
@@ -183,6 +192,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.8.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.5.0...v0.6.0
