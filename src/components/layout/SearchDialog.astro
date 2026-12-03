@@ -65,7 +65,7 @@ const sentences = {
     <div class="search-body">
       {siteConfig.mascot.enabled && (
         <div class="search-art" hidden aria-hidden="true">
-          <MascotArt alt="" width={112} height={149} densities={[1.5, 2]} />
+          <MascotArt src={siteConfig.art.mascotEmpty} alt="" width={112} height={siteConfig.art.mascotEmpty ? 140 : 149} densities={[1.5, 2]} />
         </div>
       )}
       <p

@@ -6,6 +6,10 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+### Fixed
+
+- The "nothing found" picture in the search box now uses `art.mascotEmpty`, like the other empty states, instead of always showing the main portrait.
+
 ## [0.8.0] - 2026-12-03
 
 ### Added
