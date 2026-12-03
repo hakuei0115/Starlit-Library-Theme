@@ -2,17 +2,19 @@
 /**
  * ArticleCompanion.astro
  *
- * Compact reading companion card for the article sidebar (desktop)
- * and article end (mobile).
- * - Compact mascot portrait
+ * Reading companion card for the article sidebar (desktop) and article end (mobile).
  * - Gold star accent
  * - Companion quotation (configurable in siteConfig.mascot)
  * - Rendered only when `siteConfig.mascot.enabled` is true
- * - Subdued, compact card styling using design tokens
+ * - Two looks. By default a compact card with a small portrait. With `mascot.cornerCrop` on, it
+ *   matches the home corner card: an upper-body portrait standing on the bottom edge of the
+ *   card with the quote in a speech bubble. In a narrow card (the sidebar) the bubble sits
+ *   above the portrait; in a wide one (the article end) the portrait is on the left.
  */
 import { t } from '../../i18n/ui';
 import { siteConfig } from '../../site.config';
 import MascotArt from '../mascot/MascotArt.astro';
+import MascotPortrait from '../mascot/MascotPortrait.astro';
 
 interface Props {
   message?: string;
@@ -21,10 +23,11 @@ interface Props {
 
 const { mascot } = siteConfig;
 const { message = mascot.articleQuote, class: className = '' } = Astro.props;
+const crop = mascot.cornerCrop === true;
 ---
 
 {mascot.enabled && (
-<aside class:list={['article-companion-card', className]} aria-label={t.post.companion}>
+<aside class:list={['article-companion-card', { 'is-crop': crop }, className]} aria-label={t.post.companion}>
   <div class="companion-header">
     <svg class="companion-star" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" fill="var(--color-gold)" />
@@ -32,23 +35,38 @@ const { message = mascot.articleQuote, class: className = '' } = Astro.props;
     <span class="companion-title">{t.post.companion}</span>
   </div>
 
-  <div class="companion-body">
-    <!-- Compact mascot portrait (decorative; the quote carries the meaning) -->
-    <div class="companion-portrait" aria-hidden="true">
-      <MascotArt alt="" width={60} height={80} densities={[1, 2]} quality={75} />
-    </div>
+  {crop ? (
+    <div class="companion-crop-body">
+      <!-- Upper-body portrait (decorative; the quote carries the meaning) -->
+      <div class="companion-crop-portrait" aria-hidden="true">
+        <MascotPortrait size="lg" alt="" crop />
+      </div>
 
-    <!-- Companion Dialogue / Quote -->
-    <div class="companion-quote-box">
-      <p class="companion-quote-text">{message}</p>
-      <span class="companion-curator">{mascot.articleSignature}</span>
+      <div class="companion-bubble-card">
+        <p class="companion-quote-text">{message}</p>
+        <span class="companion-curator">{mascot.articleSignature}</span>
+      </div>
     </div>
-  </div>
+  ) : (
+    <div class="companion-body">
+      <!-- Compact mascot portrait (decorative; the quote carries the meaning) -->
+      <div class="companion-portrait" aria-hidden="true">
+        <MascotArt alt="" width={60} height={80} densities={[1, 2]} quality={75} />
+      </div>
+
+      <!-- Companion Dialogue / Quote -->
+      <div class="companion-quote-box">
+        <p class="companion-quote-text">{message}</p>
+        <span class="companion-curator">{mascot.articleSignature}</span>
+      </div>
+    </div>
+  )}
 </aside>
 )}
 
 <style>
   .article-companion-card {
+    container-type: inline-size;
     background-color: var(--color-surface);
     border: var(--border-thin);
     border-radius: var(--radius-lg);
@@ -121,5 +139,101 @@ const { message = mascot.articleQuote, class: className = '' } = Astro.props;
     font-size: 0.7rem;
     color: var(--color-text-muted);
     font-family: var(--font-body);
+  }
+
+  /* ── Upper-body look (mascot.cornerCrop) ─────────────────────────────────────── */
+
+  /* The portrait stands on the bottom edge of the card, which clips it. */
+  .article-companion-card.is-crop {
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  /* Narrow card (the sidebar): the bubble on top, the portrait below it. */
+  .companion-crop-body {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .companion-crop-portrait {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* The card edge ends the portrait: no fade or rounded corners of its own, and a wider frame
+     than the home card so the sidebar card does not get too tall. */
+  .companion-crop-portrait :global(.is-crop) {
+    -webkit-mask-image: none;
+    mask-image: none;
+    border-radius: 0;
+  }
+
+  .companion-crop-portrait :global(.is-crop .mascot-portrait-art) {
+    aspect-ratio: 6 / 5;
+  }
+
+  .companion-bubble-card {
+    position: relative;
+    background-color: var(--color-surface-alt);
+    border: var(--border-thin);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3);
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* Small tail pointing at the portrait below. */
+  .companion-bubble-card::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-surface-alt);
+    border-right: var(--border-thin);
+    border-bottom: var(--border-thin);
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  .companion-bubble-card .companion-quote-text {
+    margin-bottom: var(--space-1);
+  }
+
+  /* Wide card (the end of the article): the portrait on the left, the bubble on the right. */
+  @container (min-width: 20rem) {
+    .companion-crop-body {
+      flex-direction: row;
+      align-items: flex-end;
+      gap: var(--space-4);
+    }
+
+    .companion-crop-portrait {
+      flex: 0 0 clamp(8rem, 42%, 14rem);
+      width: auto;
+      align-self: flex-end;
+    }
+
+    .companion-crop-portrait :global(.is-crop .mascot-portrait-art) {
+      aspect-ratio: 1 / 1;
+    }
+
+    .companion-bubble-card {
+      flex: 1 1 9rem;
+      align-self: center;
+      margin-bottom: var(--space-4);
+    }
+
+    .companion-bubble-card::before {
+      left: -6px;
+      bottom: auto;
+      top: 50%;
+      border-right: 0;
+      border-bottom: var(--border-thin);
+      border-left: var(--border-thin);
+      transform: translateY(-50%) rotate(45deg);
+    }
   }
 </style>

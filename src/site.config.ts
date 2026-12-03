@@ -139,7 +139,7 @@ export const siteConfig = {
     articleQuote: '今天也一起學到了新知識呢。',
     articleSignature: '— 圖書館館員 · 館員筆記',
     drawerNote: '館員陪伴你的每一次學習',
-    /** Show only the upper body in the home corner card. Best with a transparent-background portrait. */
+    /** Show only the upper body in the home corner card and the article reading companion. Best with a transparent-background portrait. */
     cornerCrop: false,
   },
 
