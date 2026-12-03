@@ -6,6 +6,17 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-03
+
+### Added
+
+- The mascot portrait can show only the upper body. Set `mascot.cornerCrop: true` in `site.config.ts` and the home page corner card frames the head and shoulders, zoomed in, with the lower edge fading out instead of ending in a straight line. It works best with artwork that has a transparent background, which also removes the need for a separate dark-theme image. Off by default, so nothing changes until you turn it on.
+- Separate artwork for the 404 page and for empty states such as a list with no articles. Set `art.mascotNotFound` and `art.mascotEmpty` in `site.config.ts`; when they are left out, both use `art.mascot` as before.
+
+### Upgrading
+
+- Nothing is required. If you edited `MascotPortrait.astro`, `MascotCorner.astro`, `ArticleList.astro` or `404.astro`, expect small conflicts there. The cropped frame is only used when the portrait has no speech message under it.
+
 ## [0.6.1] - 2026-12-02
 
 ### Fixed
@@ -165,6 +176,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.7.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.4.1...v0.5.0
