@@ -18,6 +18,8 @@ interface Props {
   /** Artwork override (3:4 portrait). Defaults to `siteConfig.art.mascot`. */
   src?: ImageMetadata;
   alt?: string;
+  /** Show only the upper body: the frame is cropped to the waist and the artwork sits at its top. */
+  crop?: boolean;
   class?: string;
 }
 
@@ -29,13 +31,15 @@ const {
   alt = siteConfig.mascot.artAlt,
   class: className = '',
 } = Astro.props;
+// Cropping is for the portrait on its own; with a speech message below it the fade would hit the bubble.
+const cropped = Astro.props.crop === true && !message;
 
 // Rendered width of the artwork for each size, so the browser downloads no more than needed.
 const showArt = siteConfig.mascot.enabled;
 const SIZE_PX = { sm: 160, md: 240, lg: 320 } as const;
 ---
 
-<div class:list={['mascot-portrait', `size-${size}`, `variant-${variant}`, className]}>
+<div class:list={['mascot-portrait', `size-${size}`, `variant-${variant}`, { 'is-crop': cropped }, className]}>
   {showArt && <MascotArt
     class="mascot-portrait-art"
     src={src}
@@ -86,6 +90,26 @@ const SIZE_PX = { sm: 160, md: 240, lg: 320 } as const;
     aspect-ratio: 3 / 4;
     object-fit: contain;
     border-radius: var(--radius-lg);
+  }
+
+  /* Upper body only: the 3:4 artwork is anchored to the top of a wider frame, so the lower part
+     is cut off. Meant for artwork with a transparent background, which then blends into the card. */
+  .is-crop {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    /* The cut-off edge fades out instead of ending in a straight line. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+  }
+
+  .is-crop :global(.mascot-portrait-art) {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0;
+    /* Zoom in on the head and shoulders; the parent clips what spills out. */
+    transform: scale(1.25);
+    transform-origin: 50% 0;
   }
 
   /* Optional Companion Bubble */

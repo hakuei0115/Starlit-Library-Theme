@@ -139,6 +139,8 @@ export const siteConfig = {
     articleQuote: '今天也一起學到了新知識呢。',
     articleSignature: '— 圖書館館員 · 館員筆記',
     drawerNote: '館員陪伴你的每一次學習',
+    /** Show only the upper body in the home corner card. Best with a transparent-background portrait. */
+    cornerCrop: false,
   },
 
   notFound: {
@@ -172,6 +174,10 @@ export const siteConfig = {
      * which you will want after replacing `mascot` with your own artwork.
      */
     mascotDark: mascotDarkArt as ImageMetadata | undefined,
+    /** Pose for the 404 page. Undefined uses `mascot`. Used in both themes as is. */
+    mascotNotFound: undefined as ImageMetadata | undefined,
+    /** Pose for empty states such as a search or list with no results. Undefined uses `mascot`. */
+    mascotEmpty: undefined as ImageMetadata | undefined,
     /** Social share image (cropped to 1200×630); leave undefined to use `heroBanner`. */
     ogImage: undefined as ImageMetadata | undefined,
   },

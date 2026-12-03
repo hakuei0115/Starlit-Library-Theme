@@ -6,6 +6,7 @@ import PostCard from './PostCard.astro';
 import Pagination from './Pagination.astro';
 import MascotPortrait from '../mascot/MascotPortrait.astro';
 import { copy } from '../../i18n/copy';
+import { siteConfig } from '../../site.config';
 import { getPublishedPosts, type BlogPost } from '../../utils/posts';
 import { categoryUrl, collectCategories } from '../../utils/categories';
 import { slugify } from '../../utils/slug';
@@ -108,7 +109,7 @@ const baseUrl = category ? categoryUrl(category) : '/articles/';
 
         {page.total === 0 && (
           <div class="articles-empty">
-            <MascotPortrait variant="thinking" size="md" message={articles.emptyMessage} />
+            <MascotPortrait variant="thinking" size="md" src={siteConfig.art.mascotEmpty} message={articles.emptyMessage} />
           </div>
         )}
 

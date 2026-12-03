@@ -21,8 +21,8 @@ const { greeting = mascot.greeting, message = mascot.message } = Astro.props;
   </div>
 
   <div class="corner-content-box">
-    <div class="corner-avatar-wrapper">
-      <MascotPortrait variant="reading" size="md" alt={mascot.artAlt} />
+    <div class:list={['corner-avatar-wrapper', { 'is-crop': mascot.cornerCrop }]}>
+      <MascotPortrait variant="reading" size="md" alt={mascot.artAlt} crop={mascot.cornerCrop} />
     </div>
 
     <!-- Dialogue Bubble Card -->
@@ -103,6 +103,11 @@ const { greeting = mascot.greeting, message = mascot.message } = Astro.props;
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+
+  /* A cropped portrait is only the upper body, so it gets a wider column to stay readable. */
+  .corner-avatar-wrapper.is-crop {
+    flex-basis: clamp(9.5rem, 46%, 15rem);
   }
 
   .corner-dialogue-card {
