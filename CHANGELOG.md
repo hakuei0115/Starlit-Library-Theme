@@ -6,6 +6,12 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+### Changed
+
+- The favicon is now a gold four-pointed star on indigo instead of the Astro logo. It comes as `favicon.svg`, a multi-size `favicon.ico` and an `apple-touch-icon.png`; replace the files in `public/` to use your own. The layout links the touch icon.
+- With `mascot.cornerCrop` on, the portrait in the home corner card is larger and stands on the bottom edge of the card, clipped by it, as in the design mockup. The fade at its lower edge from 0.7.0 is gone in the corner card.
+- Leave `mascot.signature` empty to hide the signature line under the corner card message.
+
 ## [0.7.0] - 2026-12-03
 
 ### Added

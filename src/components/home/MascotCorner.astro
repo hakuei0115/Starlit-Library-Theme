@@ -11,7 +11,7 @@ const { mascot } = siteConfig;
 const { greeting = mascot.greeting, message = mascot.message } = Astro.props;
 ---
 
-<aside class="mascot-corner-card" aria-label={mascot.cornerTitle}>
+<aside class:list={['mascot-corner-card', { 'is-crop': mascot.cornerCrop }]} aria-label={mascot.cornerTitle}>
   <!-- Section Header -->
   <div class="corner-header">
     <h2 class="corner-title">
@@ -34,20 +34,23 @@ const { greeting = mascot.greeting, message = mascot.message } = Astro.props;
 
       <p class="dialogue-body">{message}</p>
 
-      <div class="dialogue-footer">
-        <span class="dialogue-curator">{mascot.signature}</span>
-      </div>
+      {mascot.signature && (
+        <div class="dialogue-footer">
+          <span class="dialogue-curator">{mascot.signature}</span>
+        </div>
+      )}
     </div>
   </div>
 </aside>
 
 <style>
   .mascot-corner-card {
+    --corner-pad: var(--space-4);
     background-color: var(--color-surface);
     border: var(--border-thin);
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-card);
-    padding: var(--space-4);
+    padding: var(--corner-pad);
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
@@ -58,8 +61,24 @@ const { greeting = mascot.greeting, message = mascot.message } = Astro.props;
 
   @media (min-width: 640px) {
     .mascot-corner-card {
-      padding: var(--space-5);
+      --corner-pad: var(--space-5);
     }
+  }
+
+  /* Upper-body portrait: it stands on the bottom edge of the card, as in the mockup, so the card
+     clips it there and has no bottom padding of its own. */
+  .mascot-corner-card.is-crop {
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  .mascot-corner-card.is-crop .corner-content-box {
+    align-items: flex-end;
+  }
+
+  .mascot-corner-card.is-crop .corner-dialogue-card {
+    align-self: center;
+    margin-bottom: var(--corner-pad);
   }
 
   .corner-header {
@@ -107,7 +126,15 @@ const { greeting = mascot.greeting, message = mascot.message } = Astro.props;
 
   /* A cropped portrait is only the upper body, so it gets a wider column to stay readable. */
   .corner-avatar-wrapper.is-crop {
-    flex-basis: clamp(9.5rem, 46%, 15rem);
+    flex-basis: clamp(10rem, 50%, 17rem);
+    align-self: flex-end;
+  }
+
+  /* The card edge ends the portrait, so it needs no fade or rounded corners of its own. */
+  .corner-avatar-wrapper.is-crop :global(.is-crop) {
+    -webkit-mask-image: none;
+    mask-image: none;
+    border-radius: 0;
   }
 
   .corner-dialogue-card {
