@@ -6,6 +6,20 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.8.2] - 2026-12-16
+
+### Fixed
+
+- Raised the indirect dependency `css-what` (used at build time by Astro through SVGO) to 8.1.0, which fixes three moderate security advisories: [GHSA-4x64-245j-54h4](https://github.com/advisories/GHSA-4x64-245j-54h4), [GHSA-2xp8-p559-r942](https://github.com/advisories/GHSA-2xp8-p559-r942) and [GHSA-9j36-46c5-8qff](https://github.com/advisories/GHSA-9j36-46c5-8qff). It is pinned with an `overrides` entry in `package.json` until SVGO accepts the new version itself.
+
+### Changed
+
+- Updated `astro` to 7.4.14, `@astrojs/sitemap` to 3.7.7 and `@types/node` to 22.20.7.
+
+### Upgrading
+
+- Run `npm install` after updating. If `package.json` or `package-lock.json` conflicts, keep your own dependencies and add the `css-what` line under `overrides`.
+
 ## [0.8.1] - 2026-12-03
 
 ### Fixed
@@ -198,6 +212,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.8.2]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.6.1...v0.7.0
