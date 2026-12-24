@@ -6,6 +6,20 @@ Versions follow [Semantic Versioning](https://semver.org/). Before 1.0, a minor 
 
 ## [Unreleased]
 
+## [0.8.3] - 2026-12-24
+
+### Fixed
+
+- Raised the indirect dependency `css-select` (used at build time by Astro through SVGO) to 7.0.0. It brings in `domutils` 4.1.2, which fixes six security advisories: [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf), [GHSA-qx47-vpjg-465w](https://github.com/advisories/GHSA-qx47-vpjg-465w), [GHSA-f3vc-4w2g-4762](https://github.com/advisories/GHSA-f3vc-4w2g-4762), [GHSA-5pwf-qwq7-cwxj](https://github.com/advisories/GHSA-5pwf-qwq7-cwxj), [GHSA-pvqx-4ghw-x6gp](https://github.com/advisories/GHSA-pvqx-4ghw-x6gp) and [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr). It is pinned with an `overrides` entry in `package.json` until SVGO accepts the new version itself.
+
+### Changed
+
+- Updated `astro` to 7.5.1, `@astrojs/markdown-remark` to 7.4.0, `@astrojs/mdx` to 8.2.0, `@astrojs/sitemap` to 3.7.8 and `@types/node` to 22.20.8.
+
+### Upgrading
+
+- Run `npm install` after updating. If `package.json` or `package-lock.json` conflicts, keep your own dependencies and add the `css-select` line under `overrides`, next to the `css-what` one.
+
 ## [0.8.2] - 2026-12-16
 
 ### Fixed
@@ -212,6 +226,7 @@ Start from a fresh copy and move your content over, as described in [UPGRADING.m
 - A lone character on the last line of article titles.
 - Inaccuracies in the sample posts.
 
+[0.8.3]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.8.2...v0.8.3
 [0.8.2]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/hakuei0115/Starlit-Library-Theme/compare/v0.7.0...v0.8.0
